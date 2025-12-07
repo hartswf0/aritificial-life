@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thick Prompts in Silicon | Emergent Narrative Research</title>
+    <meta name="description"
+        content="A Geertz for the Generative Age — where multi-agent storytelling meets category theory, and conversation theory becomes computational reality.">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-dark: #0a0a0f;
+            --bg-card: #12121a;
+            --bg-card-hover: #1a1a25;
+            --accent-sage: #7aa37a;
+            --accent-glow: #9ed99e;
+            --accent-warm: #d4a574;
+            --text-primary: #e8e8ec;
+            --text-secondary: #b8b8c8;
+            --text-muted: #6b6b7b;
+            --text-dim: #3a3a4a;
+            --border-subtle: rgba(255, 255, 255, 0.06);
+            --gradient-accent: linear-gradient(135deg, #5b735b 0%, #7aa37a 50%, #9ed99e 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-dark);
+            font-family: 'Inter', sans-serif;
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ===== BACKGROUND EFFECTS ===== */
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(var(--text-dim) 1px, transparent 1px),
+                linear-gradient(90deg, var(--text-dim) 1px, transparent 1px);
+            background-size: 80px 80px;
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-glow {
+            position: fixed;
+            width: 800px;
+            height: 800px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-glow.top-right {
+            top: -400px;
+            right: -200px;
+            background: radial-gradient(circle, rgba(122, 163, 122, 0.12) 0%, transparent 60%);
+        }
+
+        .bg-glow.bottom-left {
+            bottom: -400px;
+            left: -200px;
+            background: radial-gradient(circle, rgba(212, 165, 116, 0.08) 0%, transparent 60%);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 4rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(122, 163, 122, 0.1);
+            border: 1px solid rgba(122, 163, 122, 0.25);
+            border-radius: 100px;
+            padding: 0.6rem 1.5rem;
+            font-size: 0.75rem;
+            color: var(--accent-sage);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--accent-glow);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                box-shadow: 0 0 0 0 rgba(158, 217, 158, 0.4);
+            }
+
+            50% {
+                opacity: 0.8;
+                box-shadow: 0 0 0 8px rgba(158, 217, 158, 0);
+            }
+        }
+
+        .hero-title {
+            font-family: 'Crimson Text', serif;
+            font-size: clamp(2.5rem, 8vw, 5.5rem);
+            font-weight: 600;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            max-width: 900px;
+        }
+
+        .hero-title em {
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-style: italic;
+        }
+
+        .hero-subtitle {
+            font-family: 'Crimson Text', serif;
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            font-weight: 400;
+            font-style: italic;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            max-width: 700px;
+        }
+
+        /* Cybernetic Loop */
+        .loop-viz {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .loop-node {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-dim);
+            padding: 0.75rem 1.5rem;
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            background: var(--bg-card);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .loop-node::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -8px;
+            transform: translateY(-50%);
+            width: 6px;
+            height: 6px;
+            background: var(--text-dim);
+            border-radius: 50%;
+            transition: all 0.4s ease;
+        }
+
+        .loop-node.active {
+            color: var(--accent-sage);
+            border-color: rgba(122, 163, 122, 0.4);
+            box-shadow: 0 0 30px rgba(122, 163, 122, 0.15);
+        }
+
+        .loop-node.active::before {
+            background: var(--accent-glow);
+            box-shadow: 0 0 12px var(--accent-glow);
+        }
+
+        .loop-arrow {
+            font-size: 1.5rem;
+            color: var(--text-dim);
+        }
+
+        /* Tagline Stack */
+        .taglines {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 4rem;
+            max-width: 600px;
+        }
+
+        .tagline {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-subtle);
+            text-align: left;
+        }
+
+        .tagline:last-child {
+            border-bottom: none;
+        }
+
+        .tagline strong {
+            color: var(--accent-warm);
+        }
+
+        /* CTA Buttons */
+        .cta-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn.primary {
+            background: var(--gradient-accent);
+            color: #0a0a0f;
+        }
+
+        .cta-btn.primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(122, 163, 122, 0.3);
+        }
+
+        .cta-btn.secondary {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+        }
+
+        .cta-btn.secondary:hover {
+            background: var(--bg-card-hover);
+            border-color: rgba(122, 163, 122, 0.3);
+        }
+
+        /* ===== AXIOMS SECTION ===== */
+        .section {
+            padding: 6rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--accent-sage);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Crimson Text', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .axioms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .axiom-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .axiom-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gradient-accent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .axiom-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(122, 163, 122, 0.3);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .axiom-card:hover::before {
+            opacity: 1;
+        }
+
+        .axiom-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--accent-sage);
+            margin-bottom: 1rem;
+        }
+
+        .axiom-title {
+            font-family: 'Crimson Text', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .axiom-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .axiom-code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent-warm);
+            background: rgba(212, 165, 116, 0.1);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        /* ===== DOCUMENTS SECTION ===== */
+        .docs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .doc-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 1.75rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .doc-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(122, 163, 122, 0.3);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .doc-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(122, 163, 122, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: var(--accent-sage);
+            margin-bottom: 1.25rem;
+        }
+
+        .doc-title {
+            font-family: 'Crimson Text', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .doc-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .doc-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1.25rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-subtle);
+            font-size: 0.75rem;
+            color: var(--text-dim);
+        }
+
+        .doc-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            padding: 4rem 2rem;
+            border-top: 1px solid var(--border-subtle);
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-quote {
+            font-family: 'Crimson Text', serif;
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .footer-quote em {
+            color: var(--accent-sage);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-sage);
+        }
+
+        .footer-copy {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            letter-spacing: 0.1em;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 3rem 1.5rem;
+            }
+
+            .loop-viz {
+                gap: 0.75rem;
+            }
+
+            .loop-node {
+                padding: 0.5rem 1rem;
+                font-size: 0.75rem;
+            }
+
+            .taglines {
+                padding: 0 1rem;
+            }
+
+            .cta-group {
+                flex-direction: column;
+                width: 100%;
+                padding: 0 1rem;
+            }
+
+            .cta-btn {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background Effects -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow top-right"></div>
+    <div class="bg-glow bottom-left"></div>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+        <div class="hero-badge">
+            ARTIFICAL LIFE · Emergent Narrative Research
+        </div>
+
+        <h1 class="hero-title">
+            <em>Thick Prompts</em> in Silicon
+        </h1>
+
+        <p class="hero-subtitle">
+            A Geertz for the Generative Age
+        </p>
+
+        <!-- Cybernetic Loop -->
+        <div class="loop-viz">
+            <div class="loop-node active" id="node-speak">speak</div>
+            <div class="loop-arrow">→</div>
+            <div class="loop-node" id="node-world">world</div>
+            <div class="loop-arrow">→</div>
+            <div class="loop-node" id="node-return">speak</div>
+        </div>
+
+        <!-- Original Taglines -->
+        <div class="taglines">
+            <div class="tagline"><strong>Words that world.</strong> Worlds that speak.</div>
+            <div class="tagline">The cybernetic loop closes. <strong>The narrative opens.</strong></div>
+            <div class="tagline">Second-order cybernetics for first-class storytelling.</div>
+            <div class="tagline">From <strong>category theory</strong> to <strong>cockfights</strong> — a framework for
+                emergent narrative.</div>
+        </div>
+
+        <!-- NEW: Intellectual Arc -->
+        <div style="
+            max-width: 700px;
+            margin: 2.5rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-subtle);
+        ">
+            <div style="
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 1.5rem;
+                text-align: left;
+                font-size: 0.85rem;
+            ">
+                <div>
+                    <strong style="color: var(--accent-sage);">Narrative → Simulation</strong>
+                    <p style="color: var(--text-muted); margin-top: 0.5rem;">TALE-SPIN to Generative Agents.
+                        Increasingly <em>generative and systemic</em>.</p>
+                </div>
+                <div>
+                    <strong style="color: var(--accent-sage);">Intelligence through Interaction</strong>
+                    <p style="color: var(--text-muted); margin-top: 0.5rem;">Complex behavior from <em>many agents</em>,
+                        not one monolithic AI.</p>
+                </div>
+                <div>
+                    <strong style="color: var(--accent-sage);">World-Making</strong>
+                    <p style="color: var(--text-muted); margin-top: 0.5rem;">AI as <em>worlding engine</em> — technical
+                        + philosophical.</p>
+                </div>
+            </div>
+
+            <!-- Prophetic Quote -->
+            <blockquote style="
+                margin: 2rem 0 0;
+                padding: 1.25rem;
+                background: rgba(122, 163, 122, 0.06);
+                border-left: 3px solid var(--accent-sage);
+                border-radius: 0 8px 8px 0;
+                font-family: 'Crimson Text', serif;
+                font-style: italic;
+                color: var(--text-secondary);
+                font-size: 1rem;
+                text-align: left;
+            ">
+                "Nature, I suspect, is on the side of the machines."
+                <footer style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem; font-style: normal;">
+                    — George Dyson, 1997 · echoing Samuel Butler, 1863
+                </footer>
+            </blockquote>
+        </div>
+
+        <!-- CTAs -->
+        <div class="cta-group" style="margin-top: 2.5rem;">
+            <a href="worlding-core.html" class="cta-btn primary">
+                <i class="fas fa-globe"></i>
+                Enter the Worlding Engine
+            </a>
+            <a href="#" onclick="openDocModal('emergence_theory.md', 'Emergence Theory'); return false;"
+                class="cta-btn secondary">
+                <i class="fas fa-scroll"></i>
+                Read the Theory
+            </a>
+        </div>
+    </section>
+
+    <!-- ===== AXIOMS ===== -->
+    <section class="section">
+        <div class="section-header">
+            <div class="section-label">Axiomatic Foundation</div>
+            <h2 class="section-title">Five Testable Hypotheses</h2>
+            <p class="section-subtitle"
+                style="color: var(--text-muted); max-width: 700px; margin: 1rem auto 0; font-size: 0.95rem;">
+                These axioms define what multi-agent narrative systems must demonstrate to claim genuine architectural
+                contribution — not just sophisticated prompting.
+            </p>
+        </div>
+
+        <div class="axioms-grid">
+            <div class="axiom-card">
+                <div class="axiom-number">AXIOM 01</div>
+                <h3 class="axiom-title">Narrative as Measurable Path</h3>
+                <p class="axiom-desc">
+                    <strong>Claim:</strong> A story is a trajectory through discourse space that can be measured for
+                    coherence.<br><br>
+                    <strong>Why it matters:</strong> We can define <em>proxy metrics</em> (entity continuity, event
+                    consistency) that track whether the story contradicts itself over time.<br><br>
+                    <strong>Test:</strong> Coherence = error rates below threshold.
+                </p>
+                <span class="axiom-code">γ: [0,T] → D where d_entity < ε₁, d_event < ε₂</span>
+            </div>
+
+            <div class="axiom-card">
+                <div class="axiom-number">AXIOM 02</div>
+                <h3 class="axiom-title">Memory as Structure-Preserving Map</h3>
+                <p class="axiom-desc">
+                    <strong>Claim:</strong> Agent memory maps events to internal representations while preserving causal
+                    structure.<br><br>
+                    <strong>Why it matters:</strong> If event A causes event B, the agent's memory of A should inform
+                    its memory of B. Compression must retain what's narratively critical.<br><br>
+                    <strong>Test:</strong> Ablate memory → measure entity continuity degradation.
+                </p>
+                <span class="axiom-code">M: Events → Representations (causality-preserving)</span>
+            </div>
+
+            <div class="axiom-card">
+                <div class="axiom-number">AXIOM 03</div>
+                <h3 class="axiom-title">Orchestration as Minimal Steering</h3>
+                <p class="axiom-desc">
+                    <strong>Claim:</strong> An orchestrator transforms autonomous agent behavior into coherent narrative
+                    with <em>minimal intervention</em>.<br><br>
+                    <strong>Why it matters:</strong> Too much control = scripted. Too little = incoherent. The goal is
+                    finding the minimum ||α|| for target coherence.<br><br>
+                    <strong>Test:</strong> Replace engagement-weighted with random → measure coherence difference.
+                </p>
+                <span class="axiom-code">O: Traj_auto → Traj_steer, minimize ||O||</span>
+            </div>
+
+            <div class="axiom-card">
+                <div class="axiom-number">AXIOM 04</div>
+                <h3 class="axiom-title">Emergence via Ablation</h3>
+                <p class="axiom-desc">
+                    <strong>Claim:</strong> A behavior is emergent if and only if it cannot be attributed to any single
+                    component in isolation.<br><br>
+                    <strong>Why it matters:</strong> This is the central falsifiable hypothesis — does the architecture
+                    contribute beyond the sum of LLM priors, prompts, and turn-taking?<br><br>
+                    <strong>Test:</strong> Ablate each component → behavior should degrade significantly.
+                </p>
+                <span class="axiom-code">B ≠ Σ Bᵢ (not sum of parts)</span>
+            </div>
+
+            <div class="axiom-card">
+                <div class="axiom-number">AXIOM 05</div>
+                <h3 class="axiom-title">Embodiment as Non-Trivial Constraint</h3>
+                <p class="axiom-desc">
+                    <strong>Claim:</strong> Spatial configuration (proximity, shared visual field) affects dialogue
+                    probability distributions in a <em>measurable</em> way.<br><br>
+                    <strong>Why it matters:</strong> If dialogue can be simulated identically without spatial info,
+                    embodiment is decorative.<br><br>
+                    <strong>Test:</strong> Mutual information I(Spatial; Dialogue) > 0.
+                </p>
+                <span class="axiom-code">E: SpatialConfig → DialogueProb, E ≠ const</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FEATURED: WORLDING FRAMEWORK ===== -->
+    <section class="section" style="padding-bottom: 2rem;">
+        <div class="section-header">
+            <div class="section-label">Core Framework</div>
+            <h2 class="section-title">Enter the Worlding Engine</h2>
+        </div>
+
+        <!-- Featured Card -->
+        <a href="worlding-core.html" class="featured-card" style="
+            display: block;
+            max-width: 800px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, rgba(122, 163, 122, 0.15) 0%, rgba(122, 163, 122, 0.05) 100%);
+            border: 2px solid rgba(122, 163, 122, 0.3);
+            border-radius: 16px;
+            padding: 3rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        ">
+            <div style="display: flex; align-items: flex-start; gap: 2rem; flex-wrap: wrap;">
+                <div style="
+                    width: 80px;
+                    height: 80px;
+                    background: var(--gradient-accent);
+                    border-radius: 16px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 2rem;
+                    color: #0a0a0f;
+                    flex-shrink: 0;
+                ">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <div style="flex: 1; min-width: 250px;">
+                    <h3 style="
+                        font-family: 'Crimson Text', serif;
+                        font-size: 1.75rem;
+                        font-weight: 600;
+                        color: var(--text-primary);
+                        margin-bottom: 0.75rem;
+                    ">Worlding Framework</h3>
+                    <p style="
+                        font-size: 1rem;
+                        color: var(--text-secondary);
+                        line-height: 1.7;
+                        margin-bottom: 1.5rem;
+                    ">
+                        The complete interactive research synthesis on WAG/MythOS — cybernetic loops,
+                        generative worlds, conversation theory, and collaborative intelligence.
+                        <strong style="color: var(--accent-sage);">Start here.</strong>
+                    </p>
+                    <div
+                        style="display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.8rem; color: var(--text-muted);">
+                        <span><i class="fas fa-layer-group" style="color: var(--accent-sage);"></i> Interactive</span>
+                        <span><i class="fas fa-book-open" style="color: var(--accent-sage);"></i> Full Citations</span>
+                        <span><i class="fas fa-diagram-project" style="color: var(--accent-sage);"></i> System
+                            Tables</span>
+                        <span><i class="fas fa-lightbulb" style="color: var(--accent-sage);"></i> Critical
+                            Perspectives</span>
+                    </div>
+                </div>
+            </div>
+        </a>
+
+        <style>
+            .featured-card:hover {
+                transform: translateY(-4px);
+                border-color: rgba(122, 163, 122, 0.5);
+                box-shadow: 0 20px 60px rgba(122, 163, 122, 0.2);
+            }
+        </style>
+    </section>
+
+    <!-- ===== DOCUMENTS ===== -->
+    <section class="section" style="padding-top: 2rem;">
+        <div class="section-header">
+            <div class="section-label">Research Package</div>
+            <h2 class="section-title">Supporting Documentation</h2>
+        </div>
+
+        <div class="docs-grid">
+            <a href="#" onclick="openDocModal('emergence_theory.md', 'Emergence Theory'); return false;"
+                class="doc-card">
+                <div class="doc-icon"><i class="fas fa-brain"></i></div>
+                <h3 class="doc-title">Emergence Theory</h3>
+                <p class="doc-desc">The main theoretical paper with axiomatic foundations, category-theoretic formalism,
+                    and falsifiable tests.</p>
+                <div class="doc-meta">
+                    <span><i class="fas fa-file-alt"></i> ~800 lines</span>
+                    <span><i class="fas fa-tag"></i> AAAI/IJCAI style</span>
+                </div>
+            </a>
+
+            <a href="#" onclick="openDocModal('implementation_roadmap.md', 'Implementation Roadmap'); return false;"
+                class="doc-card">
+                <div class="doc-icon"><i class="fas fa-code"></i></div>
+                <h3 class="doc-title">Implementation Roadmap</h3>
+                <p class="doc-desc">13-month research timeline with Python code, experiment protocols, and validation
+                    metrics.</p>
+                <div class="doc-meta">
+                    <span><i class="fas fa-file-alt"></i> ~600 lines</span>
+                    <span><i class="fas fa-flask"></i> Experiments</span>
+                </div>
+            </a>
+
+            <a href="#" onclick="openDocModal('research_brief.md', 'Research Brief'); return false;" class="doc-card">
+                <div class="doc-icon"><i class="fas fa-bullseye"></i></div>
+                <h3 class="doc-title">Research Brief</h3>
+                <p class="doc-desc">Executive summary and mission statement for collaborators, funders, and reviewers.
+                </p>
+                <div class="doc-meta">
+                    <span><i class="fas fa-file-alt"></i> ~400 lines</span>
+                    <span><i class="fas fa-users"></i> Outreach</span>
+                </div>
+            </a>
+
+            <a href="olog_diagrams.tex" class="doc-card">
+                <div class="doc-icon"><i class="fas fa-project-diagram"></i></div>
+                <h3 class="doc-title">Category Diagrams</h3>
+                <p class="doc-desc">LaTeX + TikZ visualizations of olog structure, memory adjunction, and orchestration
+                    transformations.</p>
+                <div class="doc-meta">
+                    <span><i class="fas fa-file-alt"></i> ~300 lines</span>
+                    <span><i class="fas fa-image"></i> Visual</span>
+                </div>
+            </a>
+
+            <a href="#" onclick="openDocModal('README.md', 'Master Index'); return false;" class="doc-card">
+                <div class="doc-icon"><i class="fas fa-book"></i></div>
+                <h3 class="doc-title">Master Index</h3>
+                <p class="doc-desc">Complete documentation overview with file structure, reading paths, and
+                    collaboration
+                    opportunities.</p>
+                <div class="doc-meta">
+                    <span><i class="fas fa-sitemap"></i> Navigation</span>
+                    <span><i class="fas fa-check"></i> Up to date</span>
+                </div>
+            </a>
+
+            <a href="references.bib" class="doc-card">
+                <div class="doc-icon"><i class="fas fa-quote-left"></i></div>
+                <h3 class="doc-title">Bibliography</h3>
+                <p class="doc-desc">Complete 25-entry BibTeX spanning 162 years — from Butler (1863) to Arcas (2025).
+                </p>
+                <div class="doc-meta">
+                    <span><i class="fas fa-book-open"></i> 25 entries</span>
+                    <span><i class="fas fa-check-circle"></i> Validated</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <p class="footer-quote">
+            "Establish multi-agent narrative generation as a rigorous subdiscipline of AI —
+            <em>transforming art into science without sacrificing wonder.</em>"
+        </p>
+
+        <div class="footer-links">
+            <a href="README.md">README</a>
+            <a href="QUICKSTART.md">Quickstart</a>
+            <a href="worlding_theory_paper.tex">LaTeX Paper</a>
+            <a href="loading.html">Loading Demo</a>
+        </div>
+
+        <p class="footer-copy">
+            THICK PROMPTS IN SILICON · EMERGENT NARRATIVE RESEARCH · 2025
+        </p>
+    </footer>
+
+    <!-- Loop Animation Script -->
+    <script>
+        const nodes = [
+            document.getElementById('node-speak'),
+            document.getElementById('node-world'),
+            document.getElementById('node-return')
+        ];
+        let activeIndex = 0;
+
+        setInterval(() => {
+            nodes.forEach(node => node.classList.remove('active'));
+            nodes[activeIndex].classList.add('active');
+            activeIndex = (activeIndex + 1) % nodes.length;
+        }, 1500);
+    </script>
+
+    <!-- Document Viewer Modal -->
+    <style>
+        .doc-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: var(--bg-dark);
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .doc-modal-inner {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .doc-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border-subtle);
+            flex-shrink: 0;
+        }
+
+        .doc-modal-title {
+            font-family: 'Crimson Text', serif;
+            color: var(--text-primary);
+            font-size: 1.25rem;
+            margin: 0;
+        }
+
+        .doc-modal-close {
+            background: rgba(122, 163, 122, 0.15);
+            border: 1px solid rgba(122, 163, 122, 0.3);
+            color: var(--accent-sage);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .doc-modal-close:hover {
+            background: rgba(122, 163, 122, 0.25);
+        }
+
+        .doc-modal-iframe {
+            flex: 1;
+            width: 100%;
+            border: none;
+            background: var(--bg-dark);
+        }
+
+        @media (max-width: 768px) {
+            .doc-modal-header {
+                padding: 0.75rem 1rem;
+            }
+
+            .doc-modal-title {
+                font-size: 1rem;
+            }
+
+            .doc-modal-close span {
+                display: none;
+            }
+        }
+    </style>
+
+    <div id="doc-modal" class="doc-modal">
+        <div class="doc-modal-inner">
+            <div class="doc-modal-header">
+                <h3 id="doc-modal-title" class="doc-modal-title"></h3>
+                <button onclick="closeDocModal()" class="doc-modal-close">
+                    <i class="fas fa-times"></i>
+                    <span>Close</span>
+                </button>
+            </div>
+            <iframe id="doc-iframe" class="doc-modal-iframe" src=""></iframe>
+        </div>
+    </div>
+
+    <script>
+        // Document modal functions
+        function openDocModal(docName, title) {
+            const modal = document.getElementById('doc-modal');
+            const iframe = document.getElementById('doc-iframe');
+            const titleEl = document.getElementById('doc-modal-title');
+
+            titleEl.textContent = title;
+            iframe.src = 'docs.html?doc=' + docName;
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDocModal() {
+            const modal = document.getElementById('doc-modal');
+            const iframe = document.getElementById('doc-iframe');
+
+            modal.style.display = 'none';
+            iframe.src = '';
+            document.body.style.overflow = '';
+        }
+
+        // Close on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeDocModal();
+        });
+
+        // Close on backdrop click
+        document.getElementById('doc-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'doc-modal') closeDocModal();
+        });
+    </script>
+
+</body>
+
+</html>

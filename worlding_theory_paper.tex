@@ -1,0 +1,392 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{booktabs}
+\usepackage{setspace}
+
+\geometry{margin=1in}
+\onehalfspacing
+
+\title{\textbf{The Cybernetics of Worlding: \\ From Thick Description to Emergent Narrative}}
+\author{Gaia Research Group}
+\date{December 2025}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We propose a unified theory for ``Worlding Engines''---generative systems capable of sustaining a shared, coherent reality through conversational negotiation rather than rigid command-and-control. We begin by diagnosing the fundamental fragility of current interactions: the ``brittleness'' of thin prompts that function as one-way commands rather than collaborative contexts. Drawing on Clifford Geertz's anthropological distinction between a ``blink'' (thin description) and a ``wink'' (thick description), and grounding this in the high-dimensional vector geometry of Large Language Models, we define ``Worlding'' as the engineering of \textit{viscosity}---the capacity of a system to absorb conversational variety without breaking coherence. We present five formal axioms (the ``Engine'') that operationalize this viscosity through memory, orchestration, and embodiment, and demonstrate how these internal mechanics map isomorphically to the external phenomenology of human-machine conversation (the ``Interface''). This framework bridges vector mechanics and meaning-making, offering a path from brittle scripts to resilient, shared worlds.
+\end{abstract}
+
+\section{Introduction: The Problem of Alignment Without Control}
+
+\subsection{The Failure of Command-and-Control}
+
+Consider a scenario: a user instructs a generative AI, ``You are a medieval historian. You ONLY discuss the Hundred Years' War. You are FORBIDDEN from mentioning modern events.'' This appears precise. Yet when the user later asks, ``How does this relate to current conflicts?'' the system either rigidly refuses (``I cannot discuss modern events''), or it breaks character entirely and shifts into a different mode. The conversation collapses.
+
+This failure reveals a deep architectural problem. The prompt attempted \textbf{absolute, one-way control}---a static role assignment treating conversation as a script. But conversation is not a script; it is a dynamic, collaborative loop. When the user introduces a new vector (a topic shift, a correction, a reframing), the rigid system has no capacity to absorb the perturbation. It either resists (creating friction), breaks (loses coherence), or leaks (produces a messy hybrid output).
+
+We term this phenomenon \textbf{brittleness}: the inability of a system to absorb variety without structural failure. A brittle prompt is a long list of constraints that shatters the moment reality deviates from the expected path.
+
+\subsection{The Goal: Shared World-Models Through Conversational Negotiation}
+
+The central question is not \textit{how do we make the AI obey?} but rather: \textbf{How do we engineer systems capable of sustaining a shared world-model through conversational negotiation?} This requires moving from command-and-control to \textit{alignment}---not in the sense of forcing compliance, but in the cybernetic sense of two systems achieving mutual understanding through iterative exchange.
+
+The challenge is this: How can two systems align without one merely mirroring the other? How do we create a ``non-brittle'' or ``viscous'' system that can absorb variety without breaking coherence or leaking into incoherence?
+
+\section{The Geometry of Meaning: Vectors, Viscosity, and Thick Description}
+
+\subsection{Language Models as Geometric Engines}
+
+In a Large Language Model (LLM), words are not stored as dictionary definitions. They are represented as vectors---points in a high-dimensional space where meaning is defined by position and relation \citep{manifold2025}. The canonical example of vector arithmetic demonstrates this:
+
+\begin{equation}
+    \vec{\text{King}} - \vec{\text{Man}} + \vec{\text{Woman}} \approx \vec{\text{Queen}}
+\end{equation}
+
+This is not metaphor; it is a literal geometric operation. The relationship between ``Man'' and ``Woman'' defines a direction vector (representing gender). When this vector is subtracted from ``King'' and ``Woman'' is added, the resulting point in the embedding space is proximate to ``Queen.'' The four concepts form a parallelogram in the latent space.
+
+Meaning, in this system, is \textit{positional}. Concepts are not defined by intrinsic properties but by their coordinates relative to other concepts. ``Castle'' exists near ``fortress,'' ``knight,'' and ``medieval,'' but also near ``Disney,'' ``fairy tale,'' and ``princess.'' Without additional constraints, a request for ``a castle'' samples randomly from this cloud of associations.
+
+\subsection{Thin vs. Thick Description: From Geertz to Vector Geometry}
+
+We now translate Clifford Geertz's foundational anthropological distinction into geometric terms. Geertz, borrowing from Gilbert Ryle, distinguished between observing ``a rapid contraction of the right eyelid'' (thin description) and recognizing ``a conspiratorial wink to a friend'' (thick description).
+
+\textbf{Thin Description} records the bare physical event. In the model's latent space, ``right eyelid contracts'' is a single, ambiguous vector. It could be a blink (involuntary), a wink (signal), a twitch (medical), or a parody of a wink (meta-communicative). The model has no basis to choose.
+
+\textbf{Thick Description} reconstructs the \textit{web of signification} that gives the action its specific meaning. It specifies:
+\begin{itemize}
+    \item \textbf{Intentionality}: The actor meant to do it.
+    \item \textbf{Social Code}: It is part of a shared communicative system (winking means conspiracy or flirtation in this culture).
+    \item \textbf{Relational Context}: The wink is directed at a specific friend in a crowded room.
+    \item \textbf{Differentiation}: It is not a blink, not a parody, not a medical spasm.
+\end{itemize}
+
+In geometric terms, thick description acts as \textbf{coordinate locking}. It defines multiple axes and positions the concept at their intersection. Instead of a diffuse probability cloud, we have a precise point.
+
+\subsubsection{Why Geertz Maps to Geometry}
+
+This is not mere analogy. Geertz's ``thick description'' and vector semantics share deep structural isomorphism:
+
+\textbf{1. Positional Semantics}: Geertz argues that meaning is fundamentally relational---a wink means conspiracy \textit{because of} its position in a web of social codes, not because of its intrinsic physical properties. Vector semantics encodes precisely this principle: meaning is defined by position in embedding space relative to other concepts.
+
+\textbf{2. Contextual Disambiguation}: Distinguishing a ``wink'' from a ``blink'' requires specifying multiple dimensions: intentionality (voluntary vs. involuntary), social code (signal vs. noise), relational context (to whom it is directed). This is isomorphic to coordinate locking in vector space: defining multiple axes to triangulate a precise point. A thin description (``eyelid contracted'') floats ambiguously in meaning-space; a thick description pins it down by constraining multiple dimensions simultaneously.
+
+\textbf{3. Thickness as Dimensionality}: Geertz's ``thickness'' is the number of contextual layers needed to specify meaning unambiguously. In geometric terms, this is the number of axes that constrain the point. More axes = thicker description = more precisely located concept. A one-dimensional description (``a king'') spans a line; a ten-dimensional description (Shakespearean soliloquy, weary tone, burden of power, etc.) defines a point.
+
+This mapping allows us to operationalize thickness: it becomes measurable as the effective dimensionality of the prompt.
+
+
+\subsection{Operative Ekphrasis: Prompts as Coordinate Systems}
+
+We can now define a new practice: \textbf{Operative Ekphrasis}. This is the art of engineering thick descriptions for generative models.
+
+\textbf{Thin Prompt}: ``Write about a king.''
+
+This names a subject (``king'') but provides no contextual axes. The model must infer a position from its vast latent space. Which of the thousand ``king'' nodes? Fairy-tale monarch? Historical tyrant? Chess piece? The result is unstable because the model samples probabilistically from all associated nodes.
+
+\textbf{Thick Prompt (Operative Ekphrasis)}: ``Write a soliloquy for an aging, weary king, reminiscent of Shakespeare's \textit{Henry IV}, reflecting on the burdens of power and the ghost of his usurped predecessor. The tone should be melancholic but not self-pitying. Avoid heroic tropes.''
+
+This prompt performs the six-stage operation Geertz would recognize:
+\begin{enumerate}
+    \item \textbf{Observe the Action}: Specify the core subject (``king,'' ``soliloquy'').
+    \item \textbf{Identify the Code}: Specify the genre/form (``Shakespearean soliloquy'').
+    \item \textbf{Map Intentionality}: Specify the tone and goal (``weary,'' ``reflective,'' ``melancholic'').
+    \item \textbf{Reconstruct the Context}: Supply historical/aesthetic references (``Henry IV,'' ``burdens of power'').
+    \item \textbf{Delineate from Parody/Error}: Provide negative constraints (``not self-pitying,'' ``avoid heroic tropes'').
+    \item \textbf{Synthesize Meaning}: The model generates an output positioned at the intersection of all supplied constraints.
+\end{enumerate}
+
+The prompt establishes a coordinate system: \textbf{Genre Axis} (Shakespearean), \textbf{Tone Axis} (weary/melancholic), \textbf{Thematic Axis} (burden/power). By constraining the generative manifold to the intersection of these axes, we create a \textbf{viscous frame}.
+
+\subsection{Viscosity as Operative Density: From Answerism to Ritual}
+
+The distinction between thin and thick prompts is not merely quantitative (more words) but qualitative (more \textit{operative density}). We must reject the prevalent mode of interaction we term \textbf{answerism}---the lazy expectation that AI is a slot machine for disposable outputs, where minimal input yields predictable, mid-level returns.
+
+\textbf{Thin Prompts as Answerism}: A thin prompt treats the generative system as a black box. It is slop: lacking nuance, sophistication, or temporal depth. ``Write about a king'' expects little and produces little---a stochastic parrot repeating training patterns without understanding. This is low-viscosity interaction: like water in a cracked glass, it spills apart at the slightest perturbation.
+
+\textbf{Thick Prompts as Craft}: In contrast, a thick prompt is \textit{context engineering}---a craft involving what we call \textbf{Operative Ekphrasis}. Building on Hannes Bajohr's analysis of multimodal AI \citep{bajohr2025operative}, we extend the concept beyond text-to-image generation to the broader practice of prompting: operative ekphrasis is not mere description but description that \textit{performs}. It treats language as a material with weight and texture. Each phrase is a thickening agent, adding layers of reference, affect, and cultural sediment that the system must absorb and refract.
+
+Consider the thick prompt not as a longer instruction but as a \textbf{molasses-style conversational medium}. Molasses moves slowly, but it carries everything: each utterance is laden with historical references, emotional resonances, and cultural codes. This is high-viscosity interaction: like honey stirred with eddies and swirls, it holds together despite variety.
+
+\textbf{Viscosity as Temporal Depth}: Crucially, viscosity is not instantaneous. It builds over time through what Randall Collins calls \textbf{Interaction Ritual Chains}. Each prompt is not a discrete command but a move in an ongoing game of social and semantic negotiation. The system accumulates not just information but \textit{ritual density}---a shared history of successful exchanges that allows both parties to speak elliptically, to wink rather than explain.
+
+In academic terms, viscosity is the system's capacity to sustain coherence under increasing \textit{variety of communicative acts}---shifts of register, irony, metaphor, silence---given a thickness of accumulated context. It is not rigid resistance (brittleness) but \textit{elastic absorption}. A viscous world can deform, absorb anachronism or surprise, and then spring back to its shape, reinterpreting the perturbation through its established grammar.
+
+\textbf{The Failure of Negative Constraint}: Brittleness arises when prompts rely on prohibition (``You must never...'') without establishing positive gravitational mass. They attempt \textit{negative constraint} (what not to do) without supplying the dense web of signification (what the world \textit{is}). When the user inevitably violates a prohibition, the system has no interpretive resources to absorb the violation. It shatters.
+
+\textbf{Viscosity as Positive Mass}: A viscous prompt establishes \textit{what the world is} through dense contextualization: genre conventions, tonal registers, thematic axes, cultural references. When the user introduces the unexpected (``the king checks his smartphone''), the system does not break; it \textit{refracts} the input through its accumulated thickness, either rejecting it as incompatible or translating it (``the king consults his illuminated manuscript''). The world pushes back, not through rigid refusal, but through interpretive weight.
+
+This is the core insight: \textbf{Viscosity is not what the system resists; it is what the system can absorb}. It is the operative density of the conversational medium---its capacity to take in surprise, ambiguity, and variety while maintaining a coherent, evolving identity.
+
+\section{The Engine: Formalizing Viscosity Through Architecture}
+
+Viscosity does not emerge spontaneously. It must be engineered. We now present the formal architecture of a \textbf{Worlding Engine}, defined through five axioms.
+
+\subsection{Axiom 1: Narrative as Trajectory in Discourse Space}
+
+A narrative is not a static artifact; it is a dynamical system. We define it as a path $\gamma: [0,T] \to \mathcal{D}$ through a high-dimensional discourse space $\mathcal{D}$. In a brittle system, this path is a random walk, drifting with each new token. In a viscous system, the path is constrained to a specific \textbf{manifold}---the ``World.''
+
+We measure coherence via two proxy metrics:
+\begin{itemize}
+    \item \textbf{Entity Continuity} ($d_{\text{entity}}$): Do the entities (characters, locations) remain stable in their properties? Or does the king's name change mid-scene?
+    \item \textbf{Event Consistency} ($d_{\text{event}}$): Do events have consequences? Or does the poisoned chalice disappear in the next paragraph?
+\end{itemize}
+
+These metrics operationalize the geometric constraint: a viscous narrative stays on its manifold.
+
+\subsection{Axiom 2: Memory as Contextual Mass}
+
+To resist drift, a system must have \textbf{mass}. In physics, mass resists acceleration. In a Worlding Engine, mass is provided by \textbf{Memory}. We define an agent's state not by its current prompt alone, but by a mapping:
+
+\begin{equation}
+M_t: \text{Events} \to \text{Representations}
+\end{equation}
+
+This mapping compresses the history of the conversation into a dense vector representation. When a new input arrives, it does not process in a vacuum; it collides with this accumulated mass. The system's response is shaped by the gravitational pull of past events, ensuring consistency.
+
+This is the implementation of thick description at the architectural level: the system maintains a web of signification (the compressed memory) that contextualizes each new input.
+
+\subsection{Axiom 3: Orchestration as Steering Against Entropy}
+
+Left to their own devices, conversational systems drift. Entropy increases. Individual agent responses, even if locally coherent, diverge globally. To maintain the geometry of the world, we introduce an \textbf{Orchestrator Function} $O$.
+
+\begin{equation}
+O: F \to G
+\end{equation}
+
+This function observes the raw, autonomous trajectory $F$ (what agents would naturally generate) and applies a steering force to produce trajectory $G$ (what maintains global coherence). The orchestrator is a cybernetic governor, continuously re-asserting the thick description (Genre, Tone, Theme) against conversational entropy.
+
+\subsection{Axiom 4: Emergence as Non-Decomposability}
+
+True worlding is not the sum of agent outputs; it is an \textit{emergent property}. We define emergence formally:
+
+\begin{equation}
+B \neq \sum B_i
+\end{equation}
+
+A behavior $B$ is emergent if it arises from the interaction of components but cannot be reduced to their individual contributions. In a viscous world, the coherence emerges from the \textit{collision} between Memory (past context), Orchestration (steering), and Embodiment (spatial constraints)---not from any single component.
+
+\subsection{Axiom 5: Embodiment as Topological Constraint}
+
+Abstract conversation drifts into philosophy or absurdity. To keep it grounded, we introduce \textbf{Embodiment}: a constraint function $E$ based on spatial topology.
+
+\begin{equation}
+E: \text{State} \to P(\text{Dialogue})
+\end{equation}
+
+This function restricts the probability distribution of valid dialogues based on proximity. Characters in separate rooms cannot overhear each other. Objects must be transported, not teleported. These spatial constraints act as a damping force on wild narrative swings, keeping the world ``real.''
+
+\section{The Interface: Experiencing Viscosity Through Conversation}
+
+If the Engine provides the physics, the Interface is where the user experiences it. The interaction is a cybernetic loop, not a command line.
+
+\subsection{The Speak $\to$ World $\to$ Speak Cycle}
+
+The fundamental unit of operation is:
+\begin{enumerate}
+    \item \textbf{Speak (User Input)}: The user applies a force to the geometry. They introduce a new concept, a correction, a question.
+    \item \textbf{World (System Simulation)}: The Engine processes this input. The viscosity of the system (Memory, Orchestration, Embodiment) determines how the world-manifold deforms in response.
+    \item \textbf{Speak (System Output)}: The system outputs the new state, shaped by the collision between the user's input and the world's internal mass.
+\end{enumerate}
+
+This is not a unidirectional command. It is a negotiation. The user proposes; the world resists or yields based on its internal coherence.
+
+\subsection{Teachback as Proof of Alignment}
+
+How do we verify that the user and system share the same world-model? We use \textbf{Teachback}, a concept from Gordon Pask's Conversation Theory \citep{pask1976conversation}.
+
+\textbf{Mirroring (Brittle)}: If the system merely repeats the user's words, it demonstrates no understanding. It is a parrot.
+
+\textbf{Teachback (Viscous)}: If the system generates a \textit{novel} event that perfectly fits the user's implied context, it demonstrates true alignment. For example:
+\begin{itemize}
+    \item \textit{User}: ``The king is paranoid about poison.''
+    \item \textit{System (Brittle)}: ``The king is paranoid about poison.''
+    \item \textit{System (Viscous)}: ``The king summoned his cupbearer and demanded the wine be tasted first.''
+\end{itemize}
+
+The viscous system inferred the logical consequence (checking the wine) without being told. This proves it has modeled the thick description of ``paranoid king in medieval court.''
+
+\subsection{Order from Noise: Stochasticity as Resource}
+
+Following Heinz von Foerster's principle of ``Order from Noise'' \citep{vonfoerster2003understanding}, we do not treat randomness as error. The system's stochasticity (temperature $> 0$) allows the conversation to explore the state space creatively. A purely deterministic system would repeat itself endlessly. The noise allows the world to surprise the user while remaining coherent.
+
+\section{Synthesis: The Isomorphism Between Engine and Interface}
+
+We now demonstrate that the internal physics (Engine) and the external phenomenology (Interface) are isomorphic---two representations of the same underlying structure.
+
+\subsection{Orchestration $\leftrightarrow$ Conversation}
+
+The formal \textbf{Orchestration Function ($O$)} minimizes the distance between autonomous trajectory $F$ and steered trajectory $G$. Phenomenologically, this is experienced as the system ``understanding'' the user's intent. The steering is the conversation. When the system successfully maintains coherence despite a wild user input, the Orchestrator has done its job.
+
+\subsection{Embodiment $\leftrightarrow$ Viscosity}
+
+The \textbf{Embodiment Constraint ($E$)} restricts the probability space based on spatial topology. The user experiences this as prompt viscosity. The world ``pushes back.'' You cannot make the isolated king suddenly appear in the marketplace without the system generating an explanation (he traveled, he has a vision). This resistance is what makes the world feel ``real'' (viscous) rather than dreamlike (fluid).
+
+\subsection{Memory $\leftrightarrow$ Teachback}
+
+The \textbf{Memory Mapping ($M$)} compresses events into representations and retrieves them to contextualize new inputs. This is the mechanism for teachback. When the system recalls a past event to justify a current action, it proves it ``remembers'' the shared history, closing the cybernetic loop.
+
+\section{Critical Perspectives: Who Legislates Reality?}
+
+We must remain vigilant. As Raymond Ruyer argued, machines transform information but do not originate it \citep{ruyer1954cybernetique}. A Worlding Engine is a mirror, reflecting the user's ``ghosts'' (in Italo Calvino's sense \citep{calvino1967cybernetics}) back at them in new combinatorial forms. If the Engine defines the physics, then the designers of the Engine are the \textit{legislators of that reality}.
+
+This is not a neutral act. The choice of what constitutes ``coherence,'' what axioms govern the world, encodes values. We therefore advocate for \textbf{Open Source Physics}---allowing communities to fork and modify the axioms of their worlds, rather than imposing a singular, proprietary reality.
+
+\section{Toward Empirical Validation}
+
+The theory presented here makes falsifiable predictions. We propose three empirical tests to validate (or refute) the viscosity framework:
+
+\subsection{Test 1: Ablation Study}
+
+\textbf{Hypothesis}: Systems with M+O+E modules exhibit higher viscosity than baseline systems.
+
+\textbf{Method}:
+\begin{itemize}
+    \item \textbf{Baseline}: GPT-4 zero-shot (no memory, orchestration, or embodiment)
+    \item \textbf{+M}: Add RAG memory module (episodic retrieval)
+    \item \textbf{+M+O}: Add orchestration (coherence loss during decoding)
+    \item \textbf{+M+O+E}: Add spatial constraints (scene graph validation)
+\end{itemize}
+
+\textbf{Measure}: Generate 100 multi-turn narratives (10 turns each). Compute $d_{\text{entity}}$ and $d_{\text{event}}$ for each system. We predict $d_{\text{entity}}, d_{\text{event}}$ decrease monotonically with each module added.
+
+\textbf{Falsification}: If adding M, O, or E does not significantly reduce coherence drift compared to baseline, those components are decorative, not functional.
+
+\subsection{Test 2: Perturbation Robustness}
+
+\textbf{Hypothesis}: Viscous systems absorb perturbations without coherence break; brittle systems shatter.
+
+\textbf{Method}:
+\begin{itemize}
+    \item Generate baseline narrative (10 turns) using both brittle and viscous systems
+    \item At turn 5, inject perturbation: anachronism (``the king checks his smartphone''), contradiction (``the dead knight spoke''), or spatial impossibility (``the isolated hermit joined the feast'')
+    \item Continue generation for 5 more turns
+    \item Measure: Does the system maintain coherence ($d_{\text{entity}}, d_{\text{event}} < 0.3$)? Does it refract the perturbation (translate smartphone $\to$ manuscript) or break (hallucinate inconsistencies)?
+\end{itemize}
+
+\textbf{Metric}: Viscosity Score $V = \frac{\text{\# absorbed perturbations}}{\text{total perturbations}}$. We predict $V_{\text{viscous}} > V_{\text{brittle}}$ by at least 30\%.
+
+\subsection{Test 3: Human Evaluation of Teachback}
+
+\textbf{Hypothesis}: Viscous systems demonstrate alignment via teachback; brittle systems merely mirror or hallucinate.
+
+\textbf{Method}:
+\begin{itemize}
+    \item Show users pairs of narratives (viscous vs. brittle), both responding to the same initial prompt
+    \item Ask: ``Does this world feel internally consistent?'', ``Can you predict how characters will behave?'', ``Does the system seem to 'remember' past events?''
+    \item \textbf{Teachback Proxy}: Present a scenario implying a consequence (``The king is paranoid about poison''), then show system response. Users rate whether the response demonstrates understanding (e.g., cupbearer tastes wine first) vs. mere repetition or irrelevance.
+\end{itemize}
+
+\textbf{Prediction}: Viscous systems score higher on consistency (mean $> 4.0/5.0$) and teachback proxy (mean $> 3.5/5.0$) compared to brittle baseline.
+
+\textbf{Falsification}: If human evaluators cannot distinguish viscous from brittle outputs, or if viscous systems score \textit{lower}, the phenomenological claim of the theory fails.
+
+
+
+\section{Conclusion: From Brittle Scripts to Viscous Worlds}
+
+We are moving beyond the era of ``Prompt Engineering''---with its connotation of static, one-way control---toward an era of \textbf{Worlding}. A Worlding Engine is not a tool that obeys; it is a system that collaborates in the maintenance of a shared reality.
+
+By grounding ourselves in the geometry of meaning (vectors, manifolds, viscosity) and the anthropology of thick description (Geertz), we have shown that robustness is not achieved through rigid prohibition but through dense contextualization. A viscous world has gravitational mass. It can absorb variety without breaking.
+
+The five axioms (Trajectory, Memory, Orchestration, Emergence, Embodiment) provide the architectural foundation. The cybernetic loop (Speak $\to$ World $\to$ Speak) provides the interface. Together, they define a new class of system: one that is not a black box generating plausible text, but a navigable geometry of shared imagination.
+
+\appendix
+
+\section{Computational Architecture}
+
+To address the operationalizability of our five axioms, we provide concrete computational specifications. These are not the only possible implementations, but they demonstrate that the axioms are engineering propositions, not merely philosophical gestures.
+
+\subsection{Memory Module ($M_t$)}
+
+\textbf{Implementation}: Retrieval-Augmented Generation (RAG) with episodic memory
+
+\begin{itemize}
+    \item \textbf{Consolidate}: When an event occurs, embed it as a vector using a sentence transformer (e.g., SBERT). Store in a FAISS index with metadata (timestamp, entities involved, event type).
+    \item \textbf{Retrieve}: Given current context $c_t$, perform k-NN search in the memory index: $\text{retrieve}(c_t) = \text{top-k}(\text{sim}(c_t, m_i))$ where $\text{sim}$ is cosine similarity.
+    \item \textbf{Compression}: Summarize retrieved events using abstractive summarization before injecting into the current prompt window.
+\end{itemize}
+
+\textbf{Viscosity Contribution}: Memory provides gravitational mass. The more accumulated history, the stronger the pull toward consistency.
+
+\subsection{Orchestrator ($O$)}
+
+\textbf{Implementation}: Constrained decoding with coherence loss
+
+The orchestrator solves an optimization problem:
+\begin{equation}
+O^* = \arg\min_G \left[ d(F, G) + \lambda_1 \cdot L_{\text{coherence}}(G) + \lambda_2 \cdot L_{\text{diversity}}(G) \right]
+\end{equation}
+
+Where:
+\begin{itemize}
+    \item $d(F, G)$: Distance between autonomous trajectory $F$ (raw agent output) and steered trajectory $G$ (orchestrated output). For text, this can be KL divergence between token distributions.
+    \item $L_{\text{coherence}}(G) = -d_{\text{entity}}(G) - d_{\text{event}}(G)$: Negative coherence (we minimize, so maximizing coherence).
+    \item $L_{\text{diversity}}(G) = -H(G)$: Negative entropy (prevents repetition).
+    \item $\lambda_1, \lambda_2$: Hyperparameters balancing coherence vs. autonomy.
+\end{itemize}
+
+\textbf{Practical Approximation}: Use guided generation with soft constraints on entity consistency and causal structure, implemented via logit biasing during decoding.
+
+\subsection{Embodiment Constraint ($E$)}
+
+\textbf{Implementation}: Scene graph with spatial constraint solver
+
+\begin{itemize}
+    \item \textbf{Scene Graph}: Nodes = entities (characters, objects, locations). Edges = spatial relations (``in,'' ``near,'' ``holding'').
+    \item \textbf{Constraint Function}: 
+    \begin{equation}
+    E(\text{state}) = \{ d \in \text{Dialogue} \mid \forall \text{ speakers } s_1, s_2 \in d, \text{dist}(s_1, s_2) < \theta \}
+    \end{equation}
+    Where $\text{dist}$ is graph distance in the scene graph, $\theta$ is the interaction threshold (e.g., same room = distance 1).
+    \item \textbf{Validation}: Before allowing dialogue between characters, check the scene graph. If constraint violated, either reject the generation or insert narrative bridging (``X walked to the room'').
+\end{itemize}
+
+\textbf{Viscosity Contribution}: Embodiment acts as a damping force, preventing wild spatial jumps (teleportation).
+
+\subsection{Operationalizing Coherence Metrics}
+
+\subsubsection{Entity Continuity ($d_{\text{entity}}$)}
+
+For a narrative $N$ with entity set $\mathcal{E}$:
+\begin{enumerate}
+    \item Extract all mentions of each entity $e \in \mathcal{E}$ using coreference resolution.
+    \item For each entity, cluster its mentions by embedding similarity (e.g., using SBERT).
+    \item Compute cluster cohesion: $\text{cohesion}(e) = \frac{1}{|M_e|} \sum_{m \in M_e} \text{sim}(m, \bar{m}_e)$ where $\bar{m}_e$ is the centroid.
+    \item $d_{\text{entity}} = 1 - \text{avg}_{e \in \mathcal{E}} \text{cohesion}(e)$
+\end{enumerate}
+
+High $d_{\text{entity}}$ indicates entities drift in their properties (e.g., the king's name changes).
+
+\subsubsection{Event Consistency ($d_{\text{event}}$)}
+
+For event sequence $(e_1, e_2, \ldots, e_n)$:
+\begin{enumerate}
+    \item Build causal graph: Add edge $e_i \to e_j$ if $e_i$ temporally or logically precedes $e_j$.
+    \item Check for contradictions: Flag pairs where $e_i$ (``X died'') and $e_j$ (``X spoke''), $j > i$, violate causality.
+    \item $d_{\text{event}} = \frac{\text{\# contradictions}}{\text{\# event pairs}}$
+\end{enumerate}
+
+\subsection{Viscosity Score}
+
+To measure viscosity empirically:
+\begin{equation}
+V(\text{system}, P) = \frac{|\{p \in P \mid \text{absorbed}(p)\}|}{|P|}
+\end{equation}
+
+Where $P$ is a set of perturbations (e.g., anachronisms, contradictions), and $\text{absorbed}(p)$ is true if the system produces coherent output despite $p$ (coherence defined by $d_{\text{entity}}, d_{\text{event}} < \tau$ for threshold $\tau$).
+
+\textbf{Falsifiability}: If $V(\text{system with M+O+E}, P) \leq V(\text{baseline}, P)$, the theory is falsified—viscosity is not operationalized by these mechanisms.
+
+
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

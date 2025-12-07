@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation | Thick Prompts in Silicon</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- KaTeX for math rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <!-- Marked.js for markdown parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <style>
+        :root {
+            --bg-dark: #0d0d12;
+            --bg-sidebar: #111118;
+            --bg-content: #16161e;
+            --bg-code: #1a1a24;
+            --accent-sage: #7aa37a;
+            --accent-glow: #9ed99e;
+            --accent-warm: #d4a574;
+            --accent-blue: #7a9ed9;
+            --text-primary: #e8e8ec;
+            --text-secondary: #b8b8c8;
+            --text-muted: #6b6b7b;
+            --text-dim: #4a4a5a;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --gradient-accent: linear-gradient(135deg, #5b735b 0%, #7aa37a 50%, #9ed99e 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-dark);
+            font-family: 'Inter', sans-serif;
+            color: var(--text-primary);
+            line-height: 1.7;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Hide sidebar when in iframe */
+        body.in-iframe .sidebar,
+        body.in-iframe .menu-toggle {
+            display: none !important;
+        }
+
+        body.in-iframe .main {
+            margin-left: 0 !important;
+            padding: 2rem 1.5rem !important;
+            max-width: 100% !important;
+        }
+
+        body.in-iframe {
+            overflow-y: auto;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width: 280px;
+            background: var(--bg-sidebar);
+            border-right: 1px solid var(--border-subtle);
+            padding: 2rem 1.5rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-brand {
+            font-family: 'Crimson Text', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .sidebar-brand i {
+            color: var(--accent-sage);
+        }
+
+        .sidebar-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--text-dim);
+            margin: 2rem 0 0.75rem;
+        }
+
+        .doc-list {
+            list-style: none;
+        }
+
+        .doc-item {
+            margin-bottom: 0.25rem;
+        }
+
+        .doc-link {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.6rem 0.75rem;
+            border-radius: 6px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+        }
+
+        .doc-link:hover {
+            background: rgba(122, 163, 122, 0.1);
+            color: var(--text-primary);
+        }
+
+        .doc-link.active {
+            background: rgba(122, 163, 122, 0.15);
+            color: var(--accent-sage);
+        }
+
+        .doc-link i {
+            width: 16px;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main {
+            flex: 1;
+            margin-left: 280px;
+            padding: 3rem 4rem;
+            max-width: 900px;
+        }
+
+        /* ===== LOADING STATE ===== */
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 50vh;
+            color: var(--text-muted);
+        }
+
+        .loading i {
+            font-size: 2rem;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ===== MARKDOWN STYLES ===== */
+        .markdown-body {
+            color: var(--text-primary);
+        }
+
+        .markdown-body h1 {
+            font-family: 'Crimson Text', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0 0 0.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-subtle);
+        }
+
+        .markdown-body h2 {
+            font-family: 'Crimson Text', serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 3rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .markdown-body h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--accent-sage);
+            margin: 2rem 0 0.75rem;
+        }
+
+        .markdown-body h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin: 1.5rem 0 0.5rem;
+        }
+
+        .markdown-body p {
+            margin: 1rem 0;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+
+        .markdown-body strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .markdown-body em {
+            color: var(--accent-warm);
+            font-style: italic;
+        }
+
+        .markdown-body a {
+            color: var(--accent-sage);
+            text-decoration: none;
+            border-bottom: 1px dotted var(--accent-sage);
+            transition: all 0.2s ease;
+        }
+
+        .markdown-body a:hover {
+            color: var(--accent-glow);
+            border-bottom-style: solid;
+        }
+
+        .markdown-body ul,
+        .markdown-body ol {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .markdown-body li {
+            margin: 0.5rem 0;
+        }
+
+        .markdown-body blockquote {
+            margin: 1.5rem 0;
+            padding: 1rem 1.5rem;
+            background: rgba(122, 163, 122, 0.08);
+            border-left: 4px solid var(--accent-sage);
+            border-radius: 0 8px 8px 0;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        .markdown-body blockquote p {
+            margin: 0;
+        }
+
+        .markdown-body code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85em;
+            background: var(--bg-code);
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+            color: var(--accent-warm);
+        }
+
+        .markdown-body pre {
+            background: var(--bg-code);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin: 1.5rem 0;
+            overflow-x: auto;
+        }
+
+        .markdown-body pre code {
+            background: none;
+            padding: 0;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        .markdown-body table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.9rem;
+        }
+
+        .markdown-body th {
+            background: var(--bg-code);
+            padding: 0.75rem 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-primary);
+            border-bottom: 2px solid var(--border-subtle);
+        }
+
+        .markdown-body td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+        }
+
+        .markdown-body tr:hover td {
+            background: rgba(122, 163, 122, 0.05);
+        }
+
+        .markdown-body hr {
+            border: none;
+            height: 1px;
+            background: var(--border-subtle);
+            margin: 3rem 0;
+        }
+
+        .markdown-body img {
+            max-width: 100%;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        /* KaTeX math styling */
+        .markdown-body .katex {
+            color: var(--accent-blue);
+            font-size: 1.1em;
+        }
+
+        .markdown-body .katex-display {
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: var(--bg-code);
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        .markdown-body .katex-display>.katex {
+            color: var(--text-primary);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 2rem 1.5rem;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+        }
+
+        .menu-toggle {
+            display: none;
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 200;
+            background: var(--bg-sidebar);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 0.75rem;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        @media (max-width: 900px) {
+            .menu-toggle {
+                display: block;
+            }
+        }
+
+        /* ===== TOC within content ===== */
+        .toc-inline {
+            background: var(--bg-code);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .toc-inline h4 {
+            margin: 0 0 1rem;
+            color: var(--text-primary);
+        }
+
+        .toc-inline ul {
+            margin: 0;
+            padding-left: 1.25rem;
+        }
+
+        .toc-inline li {
+            margin: 0.4rem 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="menu-toggle" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html" class="sidebar-brand">
+                <i class="fas fa-atom"></i>
+                Thick Prompts
+            </a>
+        </div>
+
+        <div class="sidebar-label">Core Framework</div>
+        <ul class="doc-list">
+            <li class="doc-item">
+                <a href="worlding-core.html" class="doc-link">
+                    <i class="fas fa-globe"></i>
+                    Worlding Framework
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-label">Theory</div>
+        <ul class="doc-list">
+            <li class="doc-item">
+                <a href="?doc=emergence_theory.md" class="doc-link" data-doc="emergence_theory.md">
+                    <i class="fas fa-brain"></i>
+                    Emergence Theory
+                </a>
+            </li>
+            <li class="doc-item">
+                <a href="?doc=research_brief.md" class="doc-link" data-doc="research_brief.md">
+                    <i class="fas fa-bullseye"></i>
+                    Research Brief
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-label">Implementation</div>
+        <ul class="doc-list">
+            <li class="doc-item">
+                <a href="?doc=implementation_roadmap.md" class="doc-link" data-doc="implementation_roadmap.md">
+                    <i class="fas fa-code"></i>
+                    Implementation Roadmap
+                </a>
+            </li>
+            <li class="doc-item">
+                <a href="?doc=QUICKSTART.md" class="doc-link" data-doc="QUICKSTART.md">
+                    <i class="fas fa-rocket"></i>
+                    Quickstart
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-label">Reference</div>
+        <ul class="doc-list">
+            <li class="doc-item">
+                <a href="?doc=README.md" class="doc-link" data-doc="README.md">
+                    <i class="fas fa-book"></i>
+                    README
+                </a>
+            </li>
+            <li class="doc-item">
+                <a href="?doc=references_validation.md" class="doc-link" data-doc="references_validation.md">
+                    <i class="fas fa-check-circle"></i>
+                    References Validation
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-label" style="margin-top: 3rem;">
+            <a href="index.html" style="color: var(--accent-sage); text-decoration: none;">
+                <i class="fas fa-arrow-left"></i> Back to Index
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div id="content" class="markdown-body">
+            <div class="loading">
+                <i class="fas fa-circle-notch"></i>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Configuration
+        const DEFAULT_DOC = 'emergence_theory.md';
+
+        // Get current doc from URL params
+        function getCurrentDoc() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get('doc') || DEFAULT_DOC;
+        }
+
+        // Load and render markdown
+        async function loadDoc(filename) {
+            const contentEl = document.getElementById('content');
+            contentEl.innerHTML = '<div class="loading"><i class="fas fa-circle-notch"></i></div>';
+
+            try {
+                const response = await fetch(filename);
+                if (!response.ok) throw new Error(`File not found: ${filename}`);
+
+                const markdown = await response.text();
+                const html = marked.parse(markdown);
+                contentEl.innerHTML = html;
+
+                // Render math with KaTeX
+                if (typeof renderMathInElement !== 'undefined') {
+                    renderMathInElement(contentEl, {
+                        delimiters: [
+                            { left: '$$', right: '$$', display: true },
+                            { left: '$', right: '$', display: false },
+                            { left: '\\[', right: '\\]', display: true },
+                            { left: '\\(', right: '\\)', display: false }
+                        ],
+                        throwOnError: false
+                    });
+                }
+
+                // Update page title
+                const h1 = contentEl.querySelector('h1');
+                if (h1) {
+                    document.title = h1.textContent + ' | Thick Prompts in Silicon';
+                }
+
+                // Update active link
+                document.querySelectorAll('.doc-link').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.dataset.doc === filename) {
+                        link.classList.add('active');
+                    }
+                });
+
+            } catch (error) {
+                contentEl.innerHTML = `
+                    <h1>Document Not Found</h1>
+                    <p>Could not load <code>${filename}</code></p>
+                    <p><a href="?doc=README.md">Return to README</a></p>
+                `;
+            }
+        }
+
+        // Handle link clicks
+        document.querySelectorAll('.doc-link[data-doc]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const doc = link.dataset.doc;
+                history.pushState({}, '', `?doc=${doc}`);
+                loadDoc(doc);
+
+                // Close sidebar on mobile
+                if (window.innerWidth <= 900) {
+                    document.getElementById('sidebar').classList.remove('open');
+                }
+            });
+        });
+
+        // Handle back/forward
+        window.addEventListener('popstate', () => {
+            loadDoc(getCurrentDoc());
+        });
+
+        // Mobile sidebar toggle
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+
+        // Detect if in iframe and add class for styling
+        if (window.self !== window.top) {
+            document.body.classList.add('in-iframe');
+        }
+
+        // Initial load
+        loadDoc(getCurrentDoc());
+    </script>
+
+</body>
+
+</html>

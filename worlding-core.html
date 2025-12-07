@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Framework for Worlding Engines: Research Synthesis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'serif': ['Crimson Text', 'serif'],
+                        'sans': ['Inter', 'sans-serif']
+                    },
+                    colors: {
+                        'sage': {
+                            50: '#f6f7f6',
+                            100: '#e3e7e3',
+                            200: '#c7d0c7',
+                            300: '#a3b2a3',
+                            400: '#7a8f7a',
+                            500: '#5b735b',
+                            600: '#475a47',
+                            700: '#3a483a',
+                            800: '#303b30',
+                            900: '#293329'
+                        },
+                        'stone': {
+                            50: '#fafaf9',
+                            100: '#f5f5f4',
+                            200: '#e7e5e4',
+                            300: '#d6d3d1',
+                            400: '#a8a29e',
+                            500: '#78716c',
+                            600: '#57534e',
+                            700: '#44403c',
+                            800: '#292524',
+                            900: '#1c1917'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(91, 115, 91, 0.1) 0%, rgba(120, 113, 108, 0.05) 100%);
+        }
+
+        .text-shadow {
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .backdrop-blur-subtle {
+            backdrop-filter: blur(8px);
+        }
+
+        .toc-fixed {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: 280px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 40;
+            border-right: 1px solid #e7e5e4;
+        }
+
+        .main-content {
+            margin-left: 280px;
+            min-height: 100vh;
+        }
+
+        @media (max-width: 1024px) {
+            .toc-fixed {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .toc-fixed.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+        }
+
+        .section-divider {
+            background: linear-gradient(90deg, #5b735b 0%, transparent 100%);
+            height: 2px;
+            width: 60px;
+        }
+
+        .citation-link {
+            color: #5b735b;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dotted #5b735b;
+            transition: all 0.2s ease;
+        }
+
+        .citation-link:hover {
+            background-color: rgba(91, 115, 91, 0.1);
+            border-bottom-style: solid;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .hero-gradient {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+
+            .hero-gradient>div {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+
+            .relative.z-10.max-w-7xl.mx-auto.px-8.py-12 {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+
+            .grid.grid-cols-12.gap-8 {
+                gap: 1rem;
+            }
+
+            .max-w-2xl.mx-auto {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+
+            section.bg-white.rounded-xl.shadow-sm.border.border-stone-200 {
+                padding: 1rem;
+            }
+
+            .bg-white.rounded-xl.shadow-sm.border.border-stone-200 {
+                padding: 1rem;
+            }
+
+            .grid.grid-cols-1.md\:grid-cols-2.gap-8 {
+                gap: 1rem;
+            }
+
+            .grid.grid-cols-1.md\:grid-cols-3.gap-8 {
+                gap: 1rem;
+            }
+
+            .grid.grid-cols-1.md\:grid-cols-4.gap-8 {
+                gap: 1rem;
+            }
+
+            .prose {
+                overflow-wrap: break-word;
+            }
+        }
+    </style>
+    <base target="_blank">
+</head>
+
+<body class="bg-stone-50 font-sans text-stone-800">
+    <!-- Table of Contents -->
+    <nav class="toc-fixed" id="toc">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-lg font-semibold text-stone-900">Contents</h2>
+                <button id="toc-close" class="md:hidden text-stone-500 hover:text-stone-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <ul class="space-y-2 text-sm">
+                <li>
+                    <a href="#executive-summary"
+                        class="block py-1 text-stone-600 hover:text-sage-600 transition-colors">Executive Summary</a>
+                </li>
+                <li>
+                    <a href="#grounding" class="block py-1 text-stone-600 hover:text-sage-600 transition-colors">1.
+                        Grounding the &#34;Worlding Engine&#34;</a>
+                </li>
+                <li>
+                    <a href="#geometry" class="block py-1 text-stone-600 hover:text-sage-600 transition-colors">2.
+                        Language as Geometry</a>
+                </li>
+                <li>
+                    <a href="#cybernetics" class="block py-1 text-stone-600 hover:text-sage-600 transition-colors">3.
+                        Second-Order Cybernetics</a>
+                </li>
+                <li>
+                    <a href="#metrics" class="block py-1 text-stone-600 hover:text-sage-600 transition-colors">4.
+                        Metrics, Agency &amp; Governance</a>
+                </li>
+                <li>
+                    <a href="#critical" class="block py-1 text-stone-600 hover:text-sage-600 transition-colors">5.
+                        Critical Perspectives</a>
+                </li>
+                <li>
+                    <a href="#conclusions"
+                        class="block py-1 text-stone-600 hover:text-sage-600 transition-colors">Conclusions</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Overlay for mobile TOC -->
+    <div id="toc-overlay" class="fixed inset-0 bg-black/50 z-30 hidden"></div>
+
+    <!-- Mobile TOC Toggle -->
+    <button id="toc-toggle" class="fixed top-4 left-4 z-50 md:hidden bg-white rounded-lg p-2 shadow-lg">
+        <i class="fas fa-bars text-stone-700"></i>
+    </button>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-gradient min-h-screen flex items-center relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.kmeel.com/7ff4d247dae266aa1b860b67119048239d45306d.jpg"
+                    alt="Geometric cybernetic patterns in digital environment" class="w-full h-full object-cover"
+                    size="wallpaper" aspect="wide" query="cybernetic geometric patterns digital art"
+                    referrerpolicy="no-referrer" data-modified="1" data-score="0.00" />
+            </div>
+
+            <div class="relative z-10 max-w-7xl mx-auto px-8 py-12">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Title Block -->
+                    <div class="lg:col-span-7">
+                        <div class="mb-8">
+                            <div class="section-divider mb-6"></div>
+                            <h1
+                                class="font-serif text-4xl sm:text-5xl lg:text-7xl font-bold text-stone-900 mb-6 text-shadow">
+                                <em>A Framework for Worlding Engines</em>
+                            </h1>
+                            <p class="text-xl lg:text-2xl text-stone-600 font-light leading-relaxed">
+                                Research Synthesis on WAG / MythOS: Cybernetic Loops,
+                                Generative Worlds, and Collaborative Intelligence
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Key Highlights Grid -->
+                    <div class="lg:col-span-5">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-white/80 backdrop-blur-subtle rounded-lg p-6 border border-stone-200">
+                                <h3 class="font-semibold text-sage-700 mb-2">Cybernetic Loop</h3>
+                                <p class="text-sm text-stone-600">Speak → World → Speak iterative frameworks</p>
+                            </div>
+                            <div class="bg-white/80 backdrop-blur-subtle rounded-lg p-6 border border-stone-200">
+                                <h3 class="font-semibold text-sage-700 mb-2">Geometric Language</h3>
+                                <p class="text-sm text-stone-600">Prompts as frames shaping internal model geometry</p>
+                            </div>
+                            <div class="bg-white/80 backdrop-blur-subtle rounded-lg p-6 border border-stone-200">
+                                <h3 class="font-semibold text-sage-700 mb-2">Second-Order Cybernetics</h3>
+                                <p class="text-sm text-stone-600">Pask&#39;s Conversation Theory applications</p>
+                            </div>
+                            <div class="bg-white/80 backdrop-blur-subtle rounded-lg p-6 border border-stone-200">
+                                <h3 class="font-semibold text-sage-700 mb-2">Critical Perspectives</h3>
+                                <p class="text-sm text-stone-600">Authorship, agency, and governance frameworks</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Executive Summary -->
+        <section id="executive-summary" class="py-16 bg-white">
+            <div class="max-w-6xl mx-auto px-8">
+                <div class="grid grid-cols-12 gap-8">
+                    <div class="col-span-12 lg:col-span-3">
+                        <div class="section-divider"></div>
+                        <h2 class="font-serif text-2xl font-bold text-stone-900 mb-8">Executive Summary</h2>
+                    </div>
+                    <div class="col-span-12 lg:col-span-9">
+                        <div class="prose prose-lg max-w-none">
+                            <p class="text-xl text-stone-700 leading-relaxed mb-8">
+                                The concept of a &#34;worlding engine&#34;—a cybernetic loop where human language
+                                iteratively generates and refines a world—finds strong precedents in recent research.
+                                Systems like
+                                <a href="https://www.alphaxiv.org/overview/2502.15601v2"
+                                    class="citation-link">WorldCraft</a> and
+                                <a href="https://dl.acm.org/doi/fullHtml/10.1145/3656156.3665430"
+                                    class="citation-link">Closer Worlds</a>
+                                demonstrate functional &#34;speak → world → speak&#34; loops, positioning the user as a
+                                co-author or designer.
+                            </p>
+
+                            <p class="text-stone-700 leading-relaxed mb-6">
+                                The technical foundation for this is found in the geometric nature of language models,
+                                where prompts act as &#34;frames&#34; that shape the model&#39;s internal embedding
+                                space. Concepts like
+                                <a href="https://arxiv.org/html/2502.08009v1" class="citation-link">manifold
+                                    capacity</a> and
+                                <a href="https://arxiv.org/html/2504.06969v1" class="citation-link">prompt
+                                    brittleness</a>
+                                provide formal tools to analyze the &#34;thickness&#34; and &#34;viscosity&#34; of these
+                                frames.
+                            </p>
+
+                            <p class="text-stone-700 leading-relaxed mb-6">
+                                Theoretically, this aligns with second-order cybernetics, particularly
+                                <a href="https://grokipedia.com/page/Conversation_theory" class="citation-link">Gordon
+                                    Pask&#39;s Conversation Theory</a>,
+                                which models interaction as mutual modeling, and
+                                <a href="https://sites.ufpe.br/ixsimpa/wp-content/uploads/sites/49/2021/10/Ciber-4a-12-e-19-nov-Heinz-Von-Foerster-Understanding-Understanding-Essays-On.pdf"
+                                    class="citation-link">Heinz von Foerster&#39;s &#34;order from noise,&#34;</a>
+                                which reframes imperfection as a creative resource.
+                            </p>
+
+                            <p class="text-stone-700 leading-relaxed">
+                                Critical perspectives from thinkers like
+                                <strong>Nelson Goodman</strong>,
+                                <strong>Donna Haraway</strong>, and
+                                <strong>Italo Calvino</strong> ground this technical paradigm in a broader cultural
+                                context, raising essential questions about authorship, agency, and the nature of the
+                                worlds we create.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Grounding -->
+        <section id="grounding" class="py-16 bg-stone-50">
+            <div class="max-w-6xl mx-auto px-8">
+                <div class="mb-16">
+                    <div class="section-divider mb-6"></div>
+                    <h2 class="font-serif text-4xl font-bold text-stone-900 mb-4">1. Grounding the &#34;Worlding
+                        Engine&#34;</h2>
+                    <p class="text-xl text-stone-600 leading-relaxed">
+                        The &#34;speak → world → speak&#34; loop finds concrete expression in emerging research
+                        prototypes and theoretical foundations.
+                    </p>
+                </div>
+
+                <!-- Concrete Systems Table -->
+                <div class="bg-white rounded-xl shadow-sm border border-stone-200 p-8 mb-12">
+                    <h3 class="font-serif text-2xl font-bold text-stone-900 mb-8">Concrete Systems Implementing the Loop
+                    </h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="border-b border-stone-200">
+                                    <th class="text-left py-3 px-4 font-semibold text-stone-900">System</th>
+                                    <th class="text-left py-3 px-4 font-semibold text-stone-900">Core Loop Mechanism
+                                    </th>
+                                    <th class="text-left py-3 px-4 font-semibold text-stone-900">User Role</th>
+                                    <th class="text-left py-3 px-4 font-semibold text-stone-900">Key Innovation</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-stone-100">
+                                <tr class="hover:bg-stone-50">
+                                    <td class="py-4 px-4 font-medium text-sage-700">
+                                        <a href="https://www.alphaxiv.org/overview/2502.15601v2"
+                                            class="citation-link">WorldCraft</a>
+                                    </td>
+                                    <td class="py-4 px-4 text-stone-700">Multi-turn conversational dialogue with
+                                        coordinator agent</td>
+                                    <td class="py-4 px-4 text-stone-700"><strong>Co-creator / Designer</strong></td>
+                                    <td class="py-4 px-4 text-stone-700">Conversational object customization and
+                                        multi-agent architecture</td>
+                                </tr>
+                                <tr class="hover:bg-stone-50">
+                                    <td class="py-4 px-4 font-medium text-sage-700">
+                                        <a href="https://dl.acm.org/doi/fullHtml/10.1145/3656156.3665430"
+                                            class="citation-link">Closer Worlds</a>
+                                    </td>
+                                    <td class="py-4 px-4 text-stone-700">AI-generated questions prompt personal stories
+                                        visualized as shared world</td>
+                                    <td class="py-4 px-4 text-stone-700"><strong>Co-author / Storyteller</strong></td>
+                                    <td class="py-4 px-4 text-stone-700">AI-facilitated intimate human-to-human
+                                        conversation</td>
+                                </tr>
+                                <tr class="hover:bg-stone-50">
+                                    <td class="py-4 px-4 font-medium text-sage-700">
+                                        <a href="https://arxiv.org/html/2405.06686v1"
+                                            class="citation-link">Word2World</a>
+                                    </td>
+                                    <td class="py-4 px-4 text-stone-700">LLM generates 2D world from story, automated
+                                        evaluator provides feedback</td>
+                                    <td class="py-4 px-4 text-stone-700"><strong>Initial Author / Provocateur</strong>
+                                    </td>
+                                    <td class="py-4 px-4 text-stone-700">Automated feedback loop for self-correction
+                                        without human intervention</td>
+                                </tr>
+                                <tr class="hover:bg-stone-50">
+                                    <td class="py-4 px-4 font-medium text-sage-700">
+                                        <a href="https://arxiv.org/abs/2511.16825" class="citation-link">WorldGen</a>
+                                    </td>
+                                    <td class="py-4 px-4 text-stone-700">Multi-stage pipeline from text prompt to
+                                        traversable 3D world</td>
+                                    <td class="py-4 px-4 text-stone-700"><strong>Designer / Author</strong></td>
+                                    <td class="py-4 px-4 text-stone-700">End-to-end generation of large, navigable 3D
+                                        environments</td>
+                                </tr>
+                                <tr class="hover:bg-stone-50">
+                                    <td class="py-4 px-4 font-medium text-sage-700">
+                                        <a href="https://arxiv.org/abs/2305.16291" class="citation-link">VOYAGER</a>
+                                    </td>
+                                    <td class="py-4 px-4 text-stone-700">Embodied agent uses environmental feedback for
+                                        iterative prompting</td>
+                                    <td class="py-4 px-4 text-stone-700"><strong>Observer / Meta-Designer</strong></td>
+                                    <td class="py-4 px-4 text-stone-700">Closed-loop system demonstrating lifelong
+                                        learning and skill acquisition</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Foundational Concepts -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                    <div class="bg-white rounded-xl shadow-sm border border-stone-200 p-8">
+                        <h4 class="font-serif text-xl font-bold text-stone-900 mb-4">Nelson Goodman</h4>
+                        <h5 class="font-semibold text-sage-700 mb-3">Ways of Worldmaking</h5>
+                        <p class="text-stone-700 text-sm leading-relaxed">
+                            Worlds are actively constructed through symbolic systems. Multiple &#34;world-versions&#34;
+                            exist through different frameworks—science, art, perception—making world-making a process of
+                            composition and decomposition.
+                        </p>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm border border-stone-200 p-8">
+                        <h4 class="font-serif text-xl font-bold text-stone-900 mb-4">Donna Haraway</h4>
+                        <h5 class="font-semibold text-sage-700 mb-3">Staying with the Trouble</h5>
+                        <p class="text-stone-700 text-sm leading-relaxed">
+                            Worlding is relational, messy, and responsible. It&#39;s about &#34;staying with the
+                            trouble&#34; of complex realities, making kin with the non-human, and acknowledging the
+                            consequences of our creations.
+                        </p>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm border border-stone-200 p-8">
+                        <h4 class="font-serif text-xl font-bold text-stone-900 mb-4">Anna Tsing</h4>
+                        <h5 class="font-semibold text-sage-700 mb-3">The Mushroom at the End of the World</h5>
+                        <p class="text-stone-700 text-sm leading-relaxed">
+                            Worlding as collaborative survival in damaged landscapes. A &#34;latent&#34; process
+                            emerging from interactions between human and non-human actors, finding possibilities for
+                            life and connection in ruins.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Geometry -->
+        <section id="geometry" class="py-16 bg-white">
+            <div class="max-w-6xl mx-auto px-8">
+                <div class="mb-16">
+                    <div class="section-divider mb-6"></div>
+                    <h2 class="font-serif text-4xl font-bold text-stone-900 mb-4">2. Language as Geometry</h2>
+                    <p class="text-xl text-stone-600 leading-relaxed">
+                        Prompts function as &#34;frames&#34; that constrain and shape a model&#39;s internal geometric
+                        representations.
+                    </p>
+                </div>
+
+                <!-- Geometric Concepts Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                    <div class="bg-stone-50 rounded-xl p-8">
+                        <h3 class="font-serif text-2xl font-bold text-stone-900 mb-4">Prompts as Vectors</h3>
+                        <p class="text-stone-700 mb-4">
+                            Language models convert tokens into continuous vector representations in high-dimensional
+                            embedding spaces. A prompt establishes a transformation of this space, shifting the
+                            &#34;region of interest&#34; based on context and semantics.
+                        </p>
+                        <div class="bg-white rounded-lg p-4 border border-stone-200">
+                            <p class="text-sm text-stone-600 italic">
+                                &#34;Feature superposition allows models to represent more features than dimensions by
+                                using nearly orthogonal vectors to encode different concepts simultaneously.&#34;
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-stone-50 rounded-xl p-8">
+                        <h3 class="font-serif text-2xl font-bold text-stone-900 mb-4">Manifold Capacity</h3>
+                        <p class="text-stone-700 mb-4">
+                            <a href="https://arxiv.org/html/2502.08009v1" class="citation-link">Manifold capacity</a>
+                            formally links the geometry of internal representations to task performance. It quantifies
+                            how well category manifolds are separated in embedding space, providing a basis for
+                            understanding &#34;thick&#34; vs. &#34;thin&#34; frames.
+                        </p>
+                        <div class="bg-white rounded-lg p-4 border border-stone-200">
+                            <p class="text-sm text-stone-600 italic">
+                                &#34;Higher manifold capacity indicates more distinct category manifolds, making them
+                                easier for downstream decoders to separate.&#34;
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prompt Types Comparison -->
+                <div class="bg-white rounded-xl shadow-sm border border-stone-200 p-8 mb-12">
+                    <h3 class="font-serif text-2xl font-bold text-stone-900 mb-8">Instruction vs. Demonstration Prompts
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="border-l-4 border-sage-300 pl-6">
+                            <h4 class="font-semibold text-stone-900 mb-3">Instruction Prompts</h4>
+                            <p class="text-stone-700 mb-3">
+                                Provide verbal task descriptions. Primarily influence final processing stages, affecting
+                                &#34;readout alignment&#34; without significantly altering intermediate representations.
+                            </p>
+                            <div class="bg-stone-50 rounded-lg p-3">
+                                <p class="text-sm font-mono text-stone-600">
+                                    &#34;Classify the sentiment as positive or negative&#34;
+                                </p>
+                            </div>
+                            <p class="text-sm text-stone-600 mt-2">
+                                Acts like &#34;thin&#34; frames - high-level guidance without fundamental processing
+                                changes.
+                            </p>
+                        </div>
+                        <div class="border-l-4 border-sage-600 pl-6">
+                            <h4 class="font-semibold text-stone-900 mb-3">Demonstration Prompts</h4>
+                            <p class="text-stone-700 mb-3">
+                                Provide concrete examples. Actively &#34;reshape&#34; intermediate representations,
+                                fundamentally altering how the model processes information.
+                            </p>
+                            <div class="bg-stone-50 rounded-lg p-3">
+                                <p class="text-sm font-mono text-stone-600">
+                                    &#34;Sentence: &#39;I love this.&#39; Sentiment: Positive<br />
+                                    Sentence: &#39;I hate this.&#39; Sentiment: Negative<br />
+                                    Sentence: [target] Sentiment:&#34;
+                                </p>
+                            </div>
+                            <p class="text-sm text-stone-600 mt-2">
+                                Acts like &#34;thick&#34; frames - deep representational restructuring for specific
+                                tasks.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Viscosity Concepts -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-sage-50 rounded-xl p-6 border border-sage-200">
+                        <h4 class="font-semibold text-sage-800 mb-3">Prompt Brittleness</h4>
+                        <p class="text-stone-700 text-sm mb-3">
+                            <a href="https://arxiv.org/html/2504.06969v1" class="citation-link">Mixture of Formats
+                                (MOF)</a>
+                            technique measures sensitivity to prompt variations. Brittleness indicates low viscosity.
+                        </p>
+                    </div>
+                    <div class="bg-sage-50 rounded-xl p-6 border border-sage-200">
+                        <h4 class="font-semibold text-sage-800 mb-3">Adversarial Detection</h4>
+                        <p class="text-stone-700 text-sm mb-3">
+                            <a href="https://arxiv.org/html/2503.03502v2" class="citation-link">CurvaLID framework</a>
+                            uses Local Intrinsic Dimensionality to detect adversarial prompts by analyzing geometric
+                            properties.
+                        </p>
+                    </div>
+                    <div class="bg-sage-50 rounded-xl p-6 border border-sage-200">
+                        <h4 class="font-semibold text-sage-800 mb-3">Viscosity Framework</h4>
+                        <p class="text-stone-700 text-sm mb-3">
+                            High viscosity = strong, durable frames resistant to overwriting. Low LID and curvature in
+                            embedding space correlate with higher viscosity.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Cybernetics -->
+        <section id="cybernetics" class="py-16 bg-stone-50">
+            <div class="max-w-6xl mx-auto px-8">
+                <div class="mb-16">
+                    <div class="section-divider mb-6"></div>
+                    <h2 class="font-serif text-4xl font-bold text-stone-900 mb-4">3. Second-Order Cybernetics</h2>
+                    <p class="text-xl text-stone-600 leading-relaxed">
+                        Conversation Theory and &#34;order from noise&#34; provide frameworks for collaborative human-AI
+                        interaction.
+                    </p>
+                </div>
+
+                <!-- Pask's Theory -->
+                <div class="bg-white rounded-xl shadow-sm border border-stone-200 p-8 mb-12">
+                    <h3 class="font-serif text-2xl font-bold text-stone-900 mb-6">Gordon Pask&#39;s Conversation Theory
+                    </h3>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div>
+                            <p class="text-stone-700 mb-6">
+                                <a href="https://grokipedia.com/page/Conversation_theory"
+                                    class="citation-link">Conversation Theory</a>
+                                posits that knowledge emerges from conversational interactions between participants
+                                (P-individuals), constructing shared meanings through mutual explanation and hypothesis
+                                testing.
+                            </p>
+
+                            <h4 class="font-semibold text-stone-900 mb-3">P-Individuals vs M-Individuals</h4>
+                            <ul class="space-y-2 text-stone-700">
+                                <li><strong>M-Individuals:</strong> Physical systems (human brain, computer, notebook) -
+                                    the &#34;hardware&#34;</li>
+                                <li><strong>P-Individuals:</strong> Cognitive entities (ideas, rule systems, shared
+                                    understandings) - the &#34;software&#34;</li>
+                            </ul>
+                        </div>
+                        <div class="bg-stone-50 rounded-lg p-6">
+                            <h4 class="font-semibold text-stone-900 mb-3">Modern Application</h4>
+                            <p class="text-stone-700 text-sm mb-3">
+                                <a href="https://rsdsymposium.org/conversation-theory/"
+                                    class="citation-link">Multi-agent design systems</a>
+                                implement critic agents that monitor LLM-human conversations, detecting inconsistencies
+                                and providing corrective feedback.
+                            </p>
+                            <div class="bg-white rounded p-3 border border-stone-200">
+                                <p class="text-xs text-stone-600 italic">
+                                    Mirrors Pask&#39;s &#34;teachback&#34; process, creating entangled conversations for
+                                    more stable co-creation.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order from Noise -->
+                <div class="bg-white rounded-xl shadow-sm border border-stone-200 p-8 mb-12">
+                    <h3 class="font-serif text-2xl font-bold text-stone-900 mb-6">Heinz von Foerster&#39;s &#34;Order
+                        from Noise&#34;</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <p class="text-stone-700 mb-4">
+                                <a href="https://sites.ufpe.br/ixsimpa/wp-content/uploads/sites/49/2021/10/Ciber-4a-12-e-19-nov-Heinz-Von-Foerster-Understanding-Understanding-Essays-On.pdf"
+                                    class="citation-link">The principle</a>
+                                states that self-organizing systems use noise as a catalyst for order emergence. Random
+                                fluctuations allow systems to explore state space and find deep attractors.
+                            </p>
+                            <blockquote class="border-l-4 border-sage-300 pl-4 italic text-stone-600">
+                                &#34;A system with too little noise can become rigid and maladaptive, unable to respond
+                                to new information or find better solutions.&#34;
+                            </blockquote>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-stone-900 mb-3">Applications in Generative AI</h4>
+                            <ul class="space-y-2 text-stone-700 text-sm">
+                                <li><strong>Diffusion Models:</strong> Journey from pure noise to structured images
+                                    through iterative denoising</li>
+                                <li><strong>Glitch Art:</strong>
+                                    <a href="https://necsus-ejms.org/cybernetic-subjectivities-on-a-loop-from-video-feedback-to-generative-ai/"
+                                        class="citation-link">Artists use noise</a>
+                                    as generative events, exposing technological structures
+                                </li>
+                                <li><strong>Learning Enhancement:</strong> Controlled chaos prevents overfitting and
+                                    promotes generalization</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Glitch as Resource -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white rounded-xl shadow-sm border border-stone-200 p-8">
+                        <h4 class="font-serif text-xl font-bold text-stone-900 mb-4">Glitch as Productive Resource</h4>
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.coindesk.com/9f2e9475445d01f237b5fac4bf8cb091b986d53c"
+                            alt="Abstract digital artwork created with glitch techniques"
+                            class="w-full h-48 object-cover rounded-lg mb-4" size="medium" aspect="wide" style="photo"
+                            query="glitch art abstract digital" referrerpolicy="no-referrer" data-modified="1"
+                            data-score="0.00" />
+                        <p class="text-stone-700 text-sm mb-3">
+                            <a href="https://necsus-ejms.org/cybernetic-subjectivities-on-a-loop-from-video-feedback-to-generative-ai/"
+                                class="citation-link">Media artists</a>
+                            treat glitches as moments where underlying technological structures are exposed, creating
+                            new aesthetic possibilities.
+                        </p>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm border border-stone-200 p-8">
+                        <h4 class="font-serif text-xl font-bold text-stone-900 mb-4">Value of Imperfection</h4>
+                        <img src="https://kimi-web-img.moonshot.cn/img/previews.123rf.com/2cc394ff3cd31cf81c042955659f3a93976b6b9b.jpg"
+                            alt="Abstract representation of digital noise patterns"
+                            class="w-full h-48 object-cover rounded-lg mb-4" size="medium" aspect="wide"
+                            query="abstract digital noise patterns" referrerpolicy="no-referrer" data-modified="1"
+                            data-score="0.00" />
+                        <p class="text-stone-700 text-sm mb-3">
+                            A degree of controlled chaos is essential for creativity. &#34;The only truly generative
+                            things machines produce are mistakes&#34; -
+                            <a href="https://mail.cyberneticforests.com/human-noise-ai-filters-mr-watson-come-here/"
+                                class="citation-link">Digital humanities perspective</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Metrics -->
+        <section id="metrics" class="py-16 bg-white">
+            <div class="max-w-6xl mx-auto px-8">
+                <div class="mb-16">
+                    <div class="section-divider mb-6"></div>
+                    <h2 class="font-serif text-4xl font-bold text-stone-900 mb-4">4. Metrics, Agency &amp; Governance
+                    </h2>
+                    <p class="text-xl text-stone-600 leading-relaxed">
+                        Evaluating and governing worlding engines requires frameworks beyond technical performance to
+                        include human agency and systemic health.
+                    </p>
+                </div>
+
+                <!-- Agency Framework -->
+                <div class="bg-stone-50 rounded-xl p-8 mb-12">
+                    <h3 class="font-serif text-2xl font-bold text-stone-900 mb-6">Framework for Evaluating
+                        &#34;Empowerment&#34;</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-lg p-6 border border-stone-200">
+                            <h4 class="font-semibold text-stone-900 mb-3">Passive Assistance</h4>
+                            <p class="text-stone-700 text-sm mb-3">
+                                AI as reactive tool providing static suggestions. User retains full control but creative
+                                exploration is limited.
+                            </p>
+                            <div class="text-xs text-stone-500">Role: Selector and filter</div>
+                        </div>
+                        <div class="bg-white rounded-lg p-6 border border-stone-200">
+                            <h4 class="font-semibold text-stone-900 mb-3">Interactive Co-Creation</h4>
+                            <p class="text-stone-700 text-sm mb-3">
+                                <a href="https://arxiv.org/pdf/2507.17774" class="citation-link">Dialogic process</a>
+                                where user can iteratively refine prompts, critique outputs, and steer generation.
+                            </p>
+                            <div class="text-xs text-stone-500">Role: Collaborative partner</div>
+                        </div>
+                        <div class="bg-white rounded-lg p-6 border border-stone-200">
+                            <h4 class="font-semibold text-stone-900 mb-3">Proactive Collaboration</h4>
+                            <p class="text-stone-700 text-sm mb-3">
+                                AI exhibits initiative, recognizing patterns and proposing unprompted directions. Sparks
+                                deep creativity with authorship ambiguity.
+                            </p>
+                            <div class="text-xs text-stone-500">Role: Creative catalyst</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cybernetic Measures -->
+                <div class="bg-white rounded-xl shadow-sm border border-stone-200 p-8 mb-12">
+                    <h3 class="font-serif text-2xl font-bold text-stone-900 mb-6">Cybernetic Measures of System Health
+                    </h3>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="font-semibold text-stone-900 mb-3">Law of Requisite Variety</h4>
+                            <p class="text-stone-700 mb-4">
+                                Ashby&#39;s principle states that system variety must match environmental complexity.
+                                For worlding engines, output variety must match input variety diversity.
+                            </p>
+                            <div class="bg-stone-50 rounded p-4">
+                                <p class="text-sm text-stone-600">
+                                    <strong>Application:</strong> A system that produces similar worlds regardless of
+                                    input can be considered &#34;sick&#34; or &#34;authoritarian.&#34;
+                                </p>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-stone-900 mb-3">Viable System Model (VSM)</h4>
+                            <p class="text-stone-700 mb-4">
+                                Stafford Beer&#39;s framework identifies five key subsystems for viability, providing a
+                                diagnostic tool for worlding engine architecture.
+                            </p>
+                            <div class="grid grid-cols-2 gap-2 text-sm">
+                                <div class="bg-stone-50 p-2 rounded">System 1: Operational units</div>
+                                <div class="bg-stone-50 p-2 rounded">System 2: Coordination</div>
+                                <div class="bg-stone-50 p-2 rounded">System 3: Control</div>
+                                <div class="bg-stone-50 p-2 rounded">System 4: Adaptation</div>
+                                <div class="bg-stone-50 p-2 rounded col-span-2">System 5: Policy &amp; Identity</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Governance Models -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-sage-50 rounded-xl p-8 border border-sage-200">
+                        <h4 class="font-serif text-xl font-bold text-stone-900 mb-4">Participatory AI Design</h4>
+                        <img src="https://kimi-web-img.moonshot.cn/img/bokcenter.harvard.edu/6995f89229a9f89a7ede288cf5003ff5aea780d7.jpg"
+                            alt="Collaborative AI design workshop with diverse participants"
+                            class="w-full h-40 object-cover rounded-lg mb-4" size="medium" aspect="wide" style="photo"
+                            query="participatory AI design workshop" referrerpolicy="no-referrer" data-modified="1"
+                            data-score="0.00" />
+                        <p class="text-stone-700 text-sm mb-3">
+                            <a href="https://dl.acm.org/doi/fullHtml/10.1145/3656156.3665430"
+                                class="citation-link">Closer Worlds</a>
+                            demonstrates iterative design with user testing, ensuring systems are responsive to user
+                            needs and values.
+                        </p>
+                        <ul class="text-xs text-stone-600 space-y-1">
+                            <li>• Community-led moderation</li>
+                            <li>• Multi-stakeholder dialogues</li>
+                            <li>• Participatory policy development</li>
+                        </ul>
+                    </div>
+                    <div class="bg-sage-50 rounded-xl p-8 border border-sage-200">
+                        <h4 class="font-serif text-xl font-bold text-stone-900 mb-4">Open-Source Governance</h4>
+                        <img src="https://kimi-web-img.moonshot.cn/img/cdn.prod.website-files.com/50899f55acdd1092811a5cebd835ee4678340043.jpeg"
+                            alt="Developers collaborating on open source software project"
+                            class="w-full h-40 object-cover rounded-lg mb-4" size="medium" aspect="wide" style="photo"
+                            query="open source developers collaboration" referrerpolicy="no-referrer" data-modified="1"
+                            data-score="0.00" />
+                        <p class="text-stone-700 text-sm mb-3">
+                            Commons-based peer production models enable distributed communities to create and maintain
+                            shared world-building tools.
+                        </p>
+                        <ul class="text-xs text-stone-600 space-y-1">
+                            <li>• Meritocratic contribution models</li>
+                            <li>• Elected representative governance</li>
+                            <li>• Forking and configuration management</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Critical Perspectives -->
+        <section id="critical" class="py-16 bg-stone-50">
+            <div class="max-w-6xl mx-auto px-8">
+                <div class="mb-16">
+                    <div class="section-divider mb-6"></div>
+                    <h2 class="font-serif text-4xl font-bold text-stone-900 mb-4">5. Critical and Philosophical
+                        Perspectives</h2>
+                    <p class="text-xl text-stone-600 leading-relaxed">
+                        Philosophical critiques question the nature of machine creativity and the role of human
+                        authorship in combinatorial systems.
+                    </p>
+                </div>
+
+                <!-- Ruyer's Critique -->
+                <div class="bg-white rounded-xl shadow-sm border border-stone-200 p-8 mb-12">
+                    <h3 class="font-serif text-2xl font-bold text-stone-900 mb-6">Raymond Ruyer&#39;s Critique</h3>
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <div class="lg:col-span-2">
+                            <h4 class="font-semibold text-stone-900 mb-3">Machines Transforming vs. Originating
+                                Information</h4>
+                            <p class="text-stone-700 mb-4">
+                                <a href="https://philpapers.org/archive/RUYCAT-2.pdf" class="citation-link">Ruyer&#39;s
+                                    central argument</a>
+                                challenges the sufficiency of mechanical information theory. While machines can
+                                transform and transmit information, they cannot originate it in the way conscious beings
+                                can.
+                            </p>
+                            <blockquote class="border-l-4 border-sage-300 pl-4 italic text-stone-600 mb-4">
+                                &#34;Information requires an ability of consciousness to participate in a trans-spatial
+                                world of forms, essences, values, or ideas... information must have a mixed or dual
+                                origin and nature.&#34;
+                            </blockquote>
+                            <p class="text-stone-700">
+                                This raises fundamental questions: Can worlding engines truly create new worlds, or are
+                                they sophisticated mirrors of training data? Is genuine machine consciousness required
+                                for origination?
+                            </p>
+                        </div>
+                        <div class="bg-stone-50 rounded-lg p-6">
+                            <h4 class="font-semibold text-stone-900 mb-3">Criteria for Genuine Creation</h4>
+                            <p class="text-stone-700 text-sm mb-3">
+                                Ruyer&#39;s &#34;true form&#34; requires non-spatial, self-enjoying consciousness - the
+                                source of all genuine creativity and meaning.
+                            </p>
+                            <div class="text-xs text-stone-600 space-y-1">
+                                <div>• Resonance with trans-spatial forms</div>
+                                <div>• Self-enjoyment in creation</div>
+                                <div>• Beyond mechanical recombination</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calvino's Literature Machine -->
+                <div class="bg-white rounded-xl shadow-sm border border-stone-200 p-8 mb-12">
+                    <h3 class="font-serif text-2xl font-bold text-stone-900 mb-6">Italo Calvino&#39;s &#34;Cybernetics
+                        and Ghosts&#34;</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="font-semibold text-stone-900 mb-3">The Literature Machine</h4>
+                            <p class="text-stone-700 mb-4">
+                                Calvino imagines a machine generating all possible language combinations, revealing
+                                literature&#39;s true nature. The value lies not in novelty but in tapping into shared
+                                cultural &#34;ghosts&#34; - deep-seated myths and narrative structures.
+                            </p>
+                            <div class="bg-stone-50 rounded-lg p-4">
+                                <p class="text-sm text-stone-600 italic">
+                                    &#34;The human author&#39;s role is not to create from nothing but to act as a
+                                    medium, channeling these ghosts through combinatorial possibilities.&#34;
+                                </p>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-stone-900 mb-3">Worlding Engine Application</h4>
+                            <p class="text-stone-700 mb-4">
+                                The AI model becomes Calvino&#39;s literature machine for generating worlds. The human
+                                user becomes a &#34;ghost-hunter,&#34; using the machine to explore cultural
+                                possibilities and bring forth resonant worlds.
+                            </p>
+                            <ul class="text-sm text-stone-700 space-y-1">
+                                <li>• Prompts as invocations of cultural ghosts</li>
+                                <li>• Loop as divination process</li>
+                                <li>• Goal: worlds haunted by right ghosts</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contemporary Responses -->
+                <div class="bg-sage-50 rounded-xl p-8">
+                    <h3 class="font-serif text-2xl font-bold text-stone-900 mb-6">Contemporary Responses to Calvino</h3>
+                    <p class="text-stone-700 mb-6">
+                        Contemporary artists and writers use Calvino&#39;s framework to navigate AI authorship, seeing
+                        parallels between his imagined machine and today&#39;s LLMs. The rise of AI doesn&#39;t signal
+                        the &#34;death of the author&#34; but the emergence of a new kind of author adept at navigating
+                        machine-generated landscapes.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-lg p-4 border border-stone-200">
+                            <h4 class="font-semibold text-stone-900 mb-2">Digital Artists</h4>
+                            <p class="text-sm text-stone-700">
+                                Using LLMs as creative tools, acting as &#34;curators&#34; or &#34;editors&#34; of
+                                machine output, imposing aesthetic judgment on generated fragments.
+                            </p>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 border border-stone-200">
+                            <h4 class="font-semibold text-stone-900 mb-2">Hybrid Works</h4>
+                            <p class="text-sm text-stone-700">
+                                Collaborations that blur lines between human and machine intelligence, creating new
+                                forms of artistic practice.
+                            </p>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 border border-stone-200">
+                            <h4 class="font-semibold text-stone-900 mb-2">Critical Frameworks</h4>
+                            <p class="text-sm text-stone-700">
+                                New theories emerging to understand human-machine partnerships and their creative
+                                potential.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusions -->
+        <section id="conclusions" class="py-16 bg-white">
+            <div class="max-w-6xl mx-auto px-8">
+                <div class="mb-16">
+                    <div class="section-divider mb-6"></div>
+                    <h2 class="font-serif text-4xl font-bold text-stone-900 mb-4">Conclusions and Future Directions</h2>
+                </div>
+
+                <div class="prose prose-lg max-w-none">
+                    <p class="text-xl text-stone-700 leading-relaxed mb-8">
+                        The synthesis of technical research, cybernetic theory, and critical perspectives reveals that
+                        worlding engines are not merely tools but complex socio-technical systems that raise fundamental
+                        questions about creativity, agency, and collaboration.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                        <div class="bg-stone-50 rounded-xl p-8">
+                            <h3 class="font-serif text-xl font-bold text-stone-900 mb-4">Key Findings</h3>
+                            <ul class="space-y-3 text-stone-700">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-sage-600 mt-1 mr-3"></i>
+                                    <span>Functional &#34;speak → world → speak&#34; loops exist in research prototypes
+                                        like WorldCraft and Closer Worlds</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-sage-600 mt-1 mr-3"></i>
+                                    <span>Geometric analysis provides formal tools for understanding prompt
+                                        &#34;thickness&#34; and &#34;viscosity&#34;</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-sage-600 mt-1 mr-3"></i>
+                                    <span>Second-order cybernetics offers robust frameworks for human-AI
+                                        collaboration</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-sage-600 mt-1 mr-3"></i>
+                                    <span>Philosophical critiques challenge assumptions about machine creativity and
+                                        authorship</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="bg-stone-50 rounded-xl p-8">
+                            <h3 class="font-serif text-xl font-bold text-stone-900 mb-4">Open Questions</h3>
+                            <ul class="space-y-3 text-stone-700">
+                                <li class="flex items-start">
+                                    <i class="fas fa-question-circle text-sage-600 mt-1 mr-3"></i>
+                                    <span>Can machines truly originate worlds or only transform existing
+                                        information?</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-question-circle text-sage-600 mt-1 mr-3"></i>
+                                    <span>How do we balance stability and change in system governance?</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-question-circle text-sage-600 mt-1 mr-3"></i>
+                                    <span>What metrics best capture user agency and creative ownership?</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-question-circle text-sage-600 mt-1 mr-3"></i>
+                                    <span>How do we design for productive friction rather than flawless
+                                        execution?</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-sage-50 rounded-xl p-8">
+                        <h3 class="font-serif text-2xl font-bold text-stone-900 mb-6">Future Research Directions</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div>
+                                <h4 class="font-semibold text-stone-900 mb-2">Technical Development</h4>
+                                <ul class="text-sm text-stone-700 space-y-1">
+                                    <li>• Quantitative measures of prompt viscosity</li>
+                                    <li>• Automated teachback mechanisms</li>
+                                    <li>• Noise-controlled generation interfaces</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-stone-900 mb-2">Empirical Studies</h4>
+                                <ul class="text-sm text-stone-700 space-y-1">
+                                    <li>• Longitudinal user agency assessments</li>
+                                    <li>• Cross-cultural world-making patterns</li>
+                                    <li>• Creative ownership attribution models</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-stone-900 mb-2">Theoretical Frameworks</h4>
+                                <ul class="text-sm text-stone-700 space-y-1">
+                                    <li>• Post-cybernetic governance models</li>
+                                    <li>• Hybrid authorship theories</li>
+                                    <li>• Democratic world-building principles</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <blockquote class="border-l-4 border-sage-300 pl-6 my-8 italic text-lg text-stone-700">
+                        &#34;The ultimate test of a worlding engine may not be whether it can create a perfect world,
+                        but whether it can create a world that is truly worth inhabiting—one that is meaningful,
+                        resonant, and alive with possibility.&#34;
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Mobile TOC toggle
+        document.getElementById('toc-toggle').addEventListener('click', function () {
+            const toc = document.getElementById('toc');
+            toc.classList.add('open');
+            document.getElementById('toc-overlay').classList.remove('hidden');
+        });
+
+        document.getElementById('toc-close').addEventListener('click', function () {
+            const toc = document.getElementById('toc');
+            toc.classList.remove('open');
+            document.getElementById('toc-overlay').classList.add('hidden');
+        });
+
+        // Close TOC when overlay is clicked
+        document.getElementById('toc-overlay').addEventListener('click', function () {
+            const toc = document.getElementById('toc');
+            toc.classList.remove('open');
+            this.classList.add('hidden');
+        });
+
+        // Smooth scrolling for TOC links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+
+                    // Close TOC on mobile after clicking link
+                    if (window.innerWidth <= 1024) {
+                        document.getElementById('toc').classList.remove('open');
+                        document.getElementById('toc-overlay').classList.add('hidden');
+                    }
+                }
+            });
+        });
+
+        // Add active state to TOC links based on scroll position
+        window.addEventListener('scroll', function () {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollPos = window.scrollY + 100;
+
+            sections.forEach(section => {
+                const top = section.offsetTop;
+                const bottom = top + section.offsetHeight;
+                const id = section.getAttribute('id');
+                const link = document.querySelector(`a[href="#${id}"]`);
+
+                if (scrollPos >= top && scrollPos < bottom) {
+                    document.querySelectorAll('#toc a').forEach(a => a.classList.remove('text-sage-600', 'font-semibold'));
+                    if (link) {
+                        link.classList.add('text-sage-600', 'font-semibold');
+                    }
+                }
+            });
+        });
+
+        // Handle window resize to reset TOC state
+        window.addEventListener('resize', function () {
+            const toc = document.getElementById('toc');
+            const overlay = document.getElementById('toc-overlay');
+
+            if (window.innerWidth > 1024) {
+                // Desktop view: ensure TOC is visible and overlay is hidden
+                toc.classList.remove('open');
+                overlay.classList.add('hidden');
+            } else {
+                // Mobile view: ensure TOC is hidden
+                toc.classList.remove('open');
+                overlay.classList.add('hidden');
+            }
+        });
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,252 @@
+% Olog: Multi-Agent Narrative Systems (Category-Theoretic Ontology)
+% Companion to "Toward a Formal Theory of Emergent Narrative"
+
+\documentclass[12pt]{article}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usetikzlibrary{arrows,positioning,shapes}
+
+\begin{document}
+
+\title{Olog: Multi-Agent Narrative Systems\\{\large A Category-Theoretic Ontology}}
+\author{Research Agenda v0.1}
+\date{November 2025}
+\maketitle
+
+\section*{Primary Olog Structure}
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=2.5cm,
+    auto,
+    box/.style={rectangle, draw, minimum width=2cm, minimum height=1cm, text centered, font=\footnotesize},
+    arrow/.style={->, >=stealth, thick}
+]
+
+% Nodes
+\node[box] (agent) {Agent \\ $a \in A$};
+\node[box, right of=agent, xshift=2cm] (memory) {Memory State \\ $M(a)$};
+\node[box, below of=agent] (event) {Narrative Event \\ $e \in \mathbf{Event}$};
+\node[box, right of=event, xshift=2cm] (discourse) {Discourse State \\ $d \in \mathcal{D}$};
+\node[box, below of=event] (graph) {Conv. Graph \\ $G$};
+\node[box, right of=graph, xshift=2cm] (orch) {Orchestrator \\ $O$};
+\node[box, below of=graph] (traj) {Trajectory \\ $\gamma$};
+\node[box, right of=traj, xshift=2cm] (behav) {Emergent Behavior \\ $B$};
+\node[box, fill=blue!20, above of=memory, yshift=1cm] (llm) {Base LLM \\ $\theta$};
+\node[box, fill=yellow!20, left of=llm, xshift=-2cm] (prompt) {Prompt Template \\ $\pi$};
+
+% Arrows
+\draw[arrow] (agent) -- node[above] {has} (memory);
+\draw[arrow] (agent) -- node[left] {participates in} (event);
+\draw[arrow] (event) -- node[above] {shapes} (discourse);
+\draw[arrow, bend left] (memory) to node[right] {retrieves} (event);
+\draw[arrow] (graph) -- node[left] {weights} (agent);
+\draw[arrow] (orch) -- node[above] {schedules} (agent);
+\draw[arrow, bend right] (orch) to node[below] {constrains} (traj);
+\draw[arrow] (traj) -- node[above] {produces} (behav);
+\draw[arrow] (llm) -- node[right] {generates} (discourse);
+\draw[arrow] (prompt) -- node[above] {instructs} (llm);
+\draw[arrow, bend left=20] (memory) to node[above, sloped] {query LLM} (llm);
+\draw[arrow, dashed] (prompt) to node[left] {configures} (agent);
+
+% Critical annotation
+\node[draw, dashed, red, fit=(llm)(prompt), inner sep=0.3cm, label=above:\textcolor{red}{Inscriptional Layer}] {};
+\node[draw, dashed, blue, fit=(memory)(graph)(orch), inner sep=0.3cm, label=below:\textcolor{blue}{Architectural Layer}] {};
+
+\end{tikzpicture}
+\end{center}
+
+\section*{Functor and Natural Transformation Diagram}
+
+\subsection*{Memory as Adjoint Functors}
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=3cm,
+    auto,
+    category/.style={ellipse, draw, minimum width=3cm, minimum height=1.5cm, text centered},
+    functor/.style={->, >=stealth, thick, bend left=20},
+    adjoint/.style={->, >=stealth, thick, bend right=20, dashed}
+]
+
+\node[category] (episodic) {$\mathbf{Episodic}$};
+\node[category, right of=episodic, xshift=3cm] (consolidated) {$\mathbf{Consolidated}$};
+
+\draw[functor] (episodic) to node[above] {$\text{Consolidate}$} (consolidated);
+\draw[adjoint] (consolidated) to node[below] {$\text{Retrieve}$} (episodic);
+
+\node[below of=episodic, yshift=-1cm, text width=3cm] {Event sequences \\ Full detail \\ Context limited};
+\node[below of=consolidated, yshift=-1cm, text width=3cm] {Summaries \\ Compressed \\ Unbounded};
+
+\node[above of=episodic, yshift=1cm] {$\eta: \text{id} \Rightarrow \text{Retrieve} \circ \text{Consolidate}$};
+\node[below of=consolidated, yshift=-2cm] {$\epsilon: \text{Consolidate} \circ \text{Retrieve} \Rightarrow \text{id}$};
+
+\end{tikzpicture}
+\end{center}
+
+\subsection*{Orchestration as Natural Transformation}
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=2.5cm,
+    auto,
+    category/.style={ellipse, draw, minimum width=2.5cm, minimum height=1cm},
+    functor/.style={->, >=stealth, thick},
+    natural/.style={=>, double distance=2pt, >=stealth, thick, red}
+]
+
+\node[category] (time1) {$\mathbf{Time}$};
+\node[category, above right of=time1, yshift=1cm] (traj_auto) {$\mathbf{Traj}_{\text{auto}}$};
+\node[category, below right of=time1, yshift=-1cm] (traj_steer) {$\mathbf{Traj}_{\text{steer}}$};
+\node[category, right of=traj_auto, xshift=3cm] (discourse1) {$\mathcal{D}$};
+\node[category, right of=traj_steer, xshift=3cm] (discourse2) {$\mathcal{D}$};
+
+\draw[functor] (time1) -- node[above left] {$F$} (traj_auto);
+\draw[functor] (time1) -- node[below left] {$G$} (traj_steer);
+\draw[functor] (traj_auto) -- node[above] {$\gamma_{\text{auto}}$} (discourse1);
+\draw[functor] (traj_steer) -- node[below] {$\gamma_{\text{steer}}$} (discourse2);
+\draw[natural] (traj_auto) -- node[right] {$\alpha$ (Orchestrator)} (traj_steer);
+
+\end{tikzpicture}
+\end{center}
+
+\section*{The Axiom Structure}
+
+\begin{enumerate}
+    \item \textbf{Narrative as Trajectory}: $\gamma: [0,T] \to \mathcal{D}$ with $d_{\text{coh}}$, $\sigma$, $\rho$
+    
+    \item \textbf{Agent State as Functor}: $M_t: \mathbf{Event} \to \mathbf{Repr}$ preserving causality
+    
+    \item \textbf{Orchestration as Natural Transformation}: $\alpha: F \Rightarrow G$ with minimality $\|\alpha\|$
+    
+    \item \textbf{Emergence as Non-Decomposability}: $B \neq \bigoplus_{i=1}^{n} B_i$
+    
+    \item \textbf{Embodiment as Constraint}: $E: \mathbf{Spatial} \to \mathbf{Dialogue}$ non-trivial
+\end{enumerate}
+
+\section*{Commutative Diagrams for Key Properties}
+
+\subsection*{Memory Preservation (Axiom 2)}
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=3cm,
+    auto,
+    obj/.style={circle, draw, minimum size=0.8cm},
+    arrow/.style={->, >=stealth, thick}
+]
+
+\node[obj] (e1) {$e_1$};
+\node[obj, right of=e1] (e2) {$e_2$};
+\node[obj, below of=e1] (m1) {$M(e_1)$};
+\node[obj, below of=e2] (m2) {$M(e_2)$};
+
+\draw[arrow] (e1) -- node[above] {causality} (e2);
+\draw[arrow] (e1) -- node[left] {$M_t$} (m1);
+\draw[arrow] (e2) -- node[right] {$M_t$} (m2);
+\draw[arrow] (m1) -- node[below] {causality} (m2);
+
+\node[right of=e2, xshift=2cm] {Diagram must commute};
+
+\end{tikzpicture}
+\end{center}
+
+\subsection*{Attribution Problem}
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=2cm,
+    auto,
+    box/.style={rectangle, draw, minimum width=2.5cm},
+    arrow/.style={->, >=stealth, thick}
+]
+
+\node[box] (system) {System};
+\node[box, below left of=system, yshift=-1cm] (llm) {LLM Prior $\theta$};
+\node[box, below of=system, yshift=-1cm] (prompt) {Prompt $\pi$};
+\node[box, below right of=system, yshift=-1cm] (arch) {Architecture};
+\node[box, below of=prompt, yshift=-1.5cm] (behav) {Behavior $B$};
+
+\draw[arrow] (system) -- (llm);
+\draw[arrow] (system) -- (prompt);
+\draw[arrow] (system) -- (arch);
+\draw[arrow] (llm) -- (behav);
+\draw[arrow] (prompt) -- (behav);
+\draw[arrow] (arch) -- (behav);
+
+\node[above of=system, yshift=0.5cm, text width=4cm, align=center] {\textbf{Central Question:} \\ Which path(s) cause $B$?};
+
+\end{tikzpicture}
+\end{center}
+
+\section*{Idiom Taxonomy}
+
+\subsection*{Memory Idioms (as Objects in $\mathbf{MemoryArch}$)}
+
+\begin{itemize}
+    \item $M_{\text{episodic}}$: Sliding window only
+    \item $M_{\text{hierarchical}}$: Episodic + consolidated
+    \item $M_{\text{selective}}$: Graph-weighted retention
+    \item $M_{\text{distributed}}$: Shared, overlapping
+\end{itemize}
+
+\subsection*{Orchestration Idioms (as Objects in $\mathbf{Orch}$)}
+
+\begin{itemize}
+    \item $O_{\text{auto}}$: Identity (no intervention)
+    \item $O_{\text{robin}}$: Fixed sequence
+    \item $O_{\text{engagement}}$: Graph-weighted
+    \item $O_{\text{salience}}$: Event-triggered
+    \item $O_{\text{hybrid}}$: Composition $O_1 \otimes O_2$
+\end{itemize}
+
+\subsection*{Graph Idioms (as Functors $\mathbf{Agent}^2 \to \mathbf{WeightedRel}$)}
+
+\begin{itemize}
+    \item $G_{\text{freq}}$: Count only
+    \item $G_{\text{valence}}$: Affective weights
+    \item $G_{\text{question}}$: Unresolved tracking
+    \item $G_{\text{hierarchical}}$: Topic centroids
+    \item $G_{\text{temporal}}$: Time-decayed
+\end{itemize}
+
+\section*{Research Questions as Morphism Existence Problems}
+
+\begin{enumerate}
+    \item \textbf{Q1}: Does there exist a coherence-preserving functor \\
+          $F: \mathbf{Consolidated} \to \mathbf{Episodic}$ with $\|\eta - \text{id}\| < \epsilon$?
+    
+    \item \textbf{Q2}: Is $G_{\text{engagement}}$ isomorphic to any composition \\
+          $G_{\text{random}} \circ G_{\text{script}}$?
+    
+    \item \textbf{Q3}: Does $\frac{\partial \gamma}{\partial G}$ exist and is it non-zero?
+    
+    \item \textbf{Q4}: Is $E: \mathbf{Spatial} \to \mathbf{Dialogue}$ a constant functor?
+    
+    \item \textbf{Q5}: Can we factor $P(\text{Behavior})$ as \\
+          $P_{\text{architecture}} \times P_{\text{prior}} \times P_{\text{prompt}}$?
+\end{enumerate}
+
+\section*{Conclusion}
+
+This olog formalizes the conceptual landscape of multi-agent narrative systems as a network of categories, functors, and natural transformations. It makes explicit:
+
+\begin{itemize}
+    \item The \textbf{attribution problem} (which layer causes behaviors)
+    \item The \textbf{memory-coherence tradeoff} (adjunction structure)
+    \item The \textbf{orchestration minimality question} (natural transformation norm)
+    \item The \textbf{emergence condition} (non-decomposability)
+\end{itemize}
+
+By rendering these concepts in category theory, we enable:
+\begin{enumerate}
+    \item Precise statement of hypotheses
+    \item Formal proof attempts
+    \item Compositional reasoning about system architectures
+    \item Identification of universal patterns (via categorical constructions)
+\end{enumerate}
+
+\textbf{Mission}: Transform multi-agent narrative research from art criticism to mathematical science.
+
+\end{document}
